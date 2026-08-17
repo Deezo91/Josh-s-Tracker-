@@ -2,22 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Josh Tracker</title>
-
-<!-- iOS home-screen app behavior -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Josh Tracker">
-<meta name="theme-color" content="#0a0a0f">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<link rel="icon" href="data:image/png;base64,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">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retatrutide Protocol — Josh</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
     --bg: #0a0a0f;
@@ -27,40 +17,33 @@
     --accent: #6c63ff;
     --green: #00e5a0;
     --green-dim: rgba(0, 229, 160, 0.12);
+    --orange: #f97316;
+    --orange-dim: rgba(249, 115, 22, 0.12);
     --text: #e8e8f0;
     --muted: #6b6b80;
-    --red: #ff6b6b;
-  }
-
-  html, body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Space Grotesk', sans-serif;
-    overscroll-behavior-y: none;
   }
 
   body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
     min-height: 100vh;
-    min-height: 100dvh;
-    padding: calc(20px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom));
+    padding: 24px 16px 60px;
   }
 
-  .view { display: none; }
-  .view.active { display: block; }
-
-  .header { text-align: center; margin-bottom: 24px; }
-  .header .label {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; letter-spacing: 3px;
-    text-transform: uppercase; margin-bottom: 8px;
-  }
-  .header .label.p { color: var(--accent); }
-  .header .label.m { color: var(--green); }
-  .header h1 { font-size: clamp(22px, 5vw, 28px); font-weight: 700; letter-spacing: -0.5px; }
+  .header { text-align: center; margin-bottom: 28px; }
+  .header .label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .header h1 { font-size: clamp(22px, 5vw, 30px); font-weight: 700; letter-spacing: -0.5px; }
   .header p { color: var(--muted); font-size: 12px; margin-top: 6px; font-family: 'Space Mono', monospace; }
 
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+  .tab { flex: 1; padding: 10px 4px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+  .tab.active { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
   .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
-  .stats-row.three { grid-template-columns: repeat(3, 1fr); }
   .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; }
   .stat-val { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
   .stat-val.green { color: var(--green); }
@@ -79,198 +62,83 @@
 
   .chart-container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 20px; display: none; }
   .chart-title { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-  .chart-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-  .chart-tab { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 5px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); cursor: pointer; background: transparent; }
-  .chart-tab.active.p { border-color: var(--accent); color: var(--accent); background: rgba(108,99,255,0.1); }
-  .chart-tab.active.m { border-color: var(--green); color: var(--green); background: rgba(0,229,160,0.1); }
+
+  .phase-header { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 8px 4px; margin-top: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
 
   .weeks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
-  .week-card {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 13px;
-    position: relative;
-    overflow: hidden;
-  }
+  .week-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px; position: relative; overflow: hidden; transition: border-color 0.2s, background 0.2s; }
   .week-card.done { background: var(--green-dim); border-color: var(--green); }
   .week-card.done .week-num { color: var(--green); }
   .phase-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 14px 0 0 14px; }
   .week-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .week-num { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; }
-
-  .check-circle {
-    width: 22px; height: 22px; border-radius: 50%;
-    border: 1.5px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.2s; flex-shrink: 0;
-    user-select: none;
-  }
+  .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
   .check-circle:active { transform: scale(0.9); }
   .week-card.done .check-circle { background: var(--green); border-color: var(--green); }
   .check-circle svg { opacity: 0; transition: opacity 0.2s; }
   .week-card.done .check-circle svg { opacity: 1; }
-
   .dose-tag { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); line-height: 1; }
   .week-card.done .dose-tag { opacity: 0.5; }
   .dose-unit { font-size: 10px; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 1px; }
   .syringe-tip { font-size: 10px; color: var(--accent); font-family: 'Space Mono', monospace; margin-top: 3px; }
 
-  .log-row { margin-top:8px;padding-top:8px;border-top:1px solid var(--border); }
-  .log-line { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
-  .log-btns { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
-  .log-btn { background: rgba(108,99,255,0.15); border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); font-family: 'Space Mono', monospace; font-size: 9px; padding: 4px 8px; cursor: pointer; letter-spacing: 0.5px; }
-  .log-btn.meas { background: rgba(0,229,160,0.1); border-color: var(--green); color: var(--green); }
-  .date-tag { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--muted); }
+  /* Tesamorelin panel */
+  .tesa-week-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .tesa-week-title { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .tesa-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .tesa-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .tesa-day-label { font-family: 'Space Mono', monospace; font-size: 8px; color: var(--muted); text-transform: uppercase; }
+  .tesa-dot { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; -webkit-tap-highlight-color: transparent; font-size: 10px; }
+  .tesa-dot.active { border-color: var(--orange); }
+  .tesa-dot.done { background: var(--orange); border-color: var(--orange); }
+  .tesa-dot.done svg { opacity: 1 !important; }
+  .tesa-dot svg { opacity: 0; }
+  .tesa-dot.off { background: rgba(255,255,255,0.03); border-color: var(--border); cursor: default; }
+  .tesa-dot.off-label { font-size: 7px; color: var(--muted); }
 
-  .reset-btn {
-    display: block; width: 100%;
-    background: transparent; border: 1px solid var(--border);
-    border-radius: 10px; color: var(--muted);
-    font-family: 'Space Mono', monospace; font-size: 11px;
-    letter-spacing: 1px; padding: 12px; cursor: pointer;
-    margin-top: 20px; text-transform: uppercase;
-  }
-  .reset-btn:active { border-color: var(--red); color: var(--red); }
+  .tesa-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
 
-  .add-btn {
-    display: block; width: 100%;
-    background: var(--green); color: #0a0a0f;
-    border: none; border-radius: 12px;
-    font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
-    letter-spacing: 1px; padding: 15px; cursor: pointer;
-    margin-bottom: 20px; text-transform: uppercase;
-  }
-  .add-btn:active { opacity: 0.8; }
+  .reset-btn { display: block; width: 100%; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; padding: 12px; cursor: pointer; margin-top: 20px; text-transform: uppercase; transition: border-color 0.2s, color 0.2s; }
+  .reset-btn:hover { border-color: #ff6b6b; color: #ff6b6b; }
 
-  .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
-  .empty-state .icon { font-size: 36px; margin-bottom: 10px; }
-  .empty-state p { font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.6; }
-
-  .history-title { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin: 24px 0 10px; }
-
-  .entry-card {
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 13px 14px; margin-bottom: 10px;
-  }
-  .entry-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .entry-date { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--green); font-weight: 700; }
-  .entry-actions { display: flex; gap: 8px; }
-  .entry-actions button {
-    background: transparent; border: none; color: var(--muted);
-    font-family: 'Space Mono', monospace; font-size: 10px; cursor: pointer;
-    padding: 4px 6px;
-  }
-  .entry-actions button:active { color: var(--text); }
-  .entry-fields { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--text); }
-  .entry-fields span.mut { color: var(--muted); }
-  .entry-notes { margin-top: 8px; font-size: 12px; color: var(--muted); font-style: italic; border-top: 1px solid var(--border); padding-top: 8px; }
-
-  .modal-overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.7); z-index: 100;
-    align-items: flex-end; justify-content: center;
-  }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; align-items: flex-end; justify-content: center; }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 20px 20px 0 0; padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
-    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
-  }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 20px 20px 0 0; padding: 24px 20px 36px; width: 100%; max-width: 480px; }
   .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .modal-sub { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 18px; }
-
+  .modal-sub { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 20px; }
   .modal-input-wrap { position: relative; margin-bottom: 16px; }
-  .modal-input {
-    width: 100%; background: var(--card); border: 1.5px solid var(--border);
-    border-radius: 12px; color: var(--text);
-    font-family: 'Space Mono', monospace; font-size: 22px;
-    padding: 14px 52px 14px 16px; outline: none;
-  }
+  .modal-input { width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Space Mono', monospace; font-size: 22px; padding: 14px 52px 14px 16px; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
   .modal-input:focus { border-color: var(--accent); }
   .modal-lbs { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-family: 'Space Mono', monospace; font-size: 13px; color: var(--muted); }
-
-  .date-row { margin-bottom: 16px; }
-  .date-row label { display:block; font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:5px; }
-  .date-row input { width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Space Mono', monospace; font-size: 15px; padding: 10px 12px; outline: none; }
-  .date-row input:focus { border-color: var(--green); }
-
-  .meas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .meas-field label { display:block; font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:5px; }
-  .meas-field-wrap { position: relative; }
-  .meas-input {
-    width: 100%; background: var(--card); border: 1.5px solid var(--border);
-    border-radius: 10px; color: var(--text);
-    font-family: 'Space Mono', monospace; font-size: 15px;
-    padding: 10px 40px 10px 12px; outline: none;
-  }
-  .meas-input:focus { border-color: var(--green); }
-  .meas-unit { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); }
-  .meas-notes { width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 13px; padding: 10px 12px; outline: none; resize: vertical; min-height: 50px; margin-bottom: 16px; }
-  .meas-notes:focus { border-color: var(--green); }
-
-  .bf-banner { background: var(--green-dim); border: 1px solid var(--green); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--green); display: none; }
-
   .modal-btns { display: flex; gap: 10px; }
-  .modal-btn {
-    flex: 1; padding: 14px; border-radius: 12px; border: none;
-    font-family: 'Space Mono', monospace; font-size: 12px;
-    cursor: pointer; letter-spacing: 1px; text-transform: uppercase;
-  }
+  .modal-btn { flex: 1; padding: 14px; border-radius: 12px; border: none; font-family: 'Space Mono', monospace; font-size: 12px; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; transition: opacity 0.2s; }
   .modal-btn:active { opacity: 0.7; }
   .modal-btn.primary { background: var(--green); color: #0a0a0f; font-weight: 700; }
   .modal-btn.secondary { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
-
-  .footer-links { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
-  .footer-links button { background: transparent; border: none; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; text-decoration: underline; cursor: pointer; }
-
-  /* bottom tab bar, iOS style */
-  .tab-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-    background: rgba(19, 19, 26, 0.92);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border);
-    display: flex;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  .tab-btn {
-    flex: 1; background: none; border: none; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 10px 0 8px; color: var(--muted);
-    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.5px;
-  }
-  .tab-btn .tab-icon { font-size: 19px; line-height: 1; }
-  .tab-btn.active { color: var(--green); }
 </style>
 </head>
 <body>
 
-<!-- ===================== PROTOCOL VIEW ===================== -->
-<div class="view active" id="viewProtocol">
-  <div class="header">
-    <div class="label p">Ascension Peptides · R-30</div>
-    <h1>Retatrutide Protocol</h1>
-    <p>16 weeks · 0.5mg → 4mg · ~46mg total</p>
-  </div>
+<div class="header">
+  <div class="label">Ascension Peptides · Full Protocol</div>
+  <h1>Josh's Stack</h1>
+  <p>Retatrutide · Tesamorelin · Wolverine</p>
+</div>
 
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('reta')">💉 Reta</button>
+  <button class="tab" onclick="switchTab('tesa')">🧬 Tesa</button>
+</div>
+
+<!-- RETA PANEL -->
+<div class="panel active" id="panel-reta">
   <div class="stats-row">
-    <div class="stat-card">
-      <div class="stat-val" id="statWeeks">0/16</div>
-      <div class="stat-label">Weeks</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" id="statMg">0mg</div>
-      <div class="stat-label">mg Used</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" id="statDose">—</div>
-      <div class="stat-label">Cur. Dose</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val green" id="statLost">—</div>
-      <div class="stat-label">Weight Δ</div>
-    </div>
+    <div class="stat-card"><div class="stat-val" id="statWeeks">0/24</div><div class="stat-label">Weeks</div></div>
+    <div class="stat-card"><div class="stat-val" id="statMg">0mg</div><div class="stat-label">mg Used</div></div>
+    <div class="stat-card"><div class="stat-val" id="statDose">—</div><div class="stat-label">Cur. Dose</div></div>
+    <div class="stat-card"><div class="stat-val green" id="statLost">—</div><div class="stat-label">Lost</div></div>
   </div>
 
   <div class="progress-container">
@@ -278,9 +146,7 @@
       <span class="progress-label">OVERALL PROGRESS</span>
       <span class="progress-count" id="progressPct">0%</span>
     </div>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
-    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
   </div>
 
   <div class="phases">
@@ -289,220 +155,65 @@
     <div class="phase-pill"><div class="phase-dot" style="background:#ffd166"></div>2mg</div>
     <div class="phase-pill"><div class="phase-dot" style="background:#6c63ff"></div>3mg</div>
     <div class="phase-pill"><div class="phase-dot" style="background:#00e5a0"></div>4mg</div>
+    <div class="phase-pill"><div class="phase-dot" style="background:#f97316"></div>5mg</div>
+    <div class="phase-pill"><div class="phase-dot" style="background:#ec4899"></div>6mg</div>
   </div>
 
-  <div class="chart-container" id="pChartContainer">
-    <div class="chart-tabs" id="pChartTabs">
-      <button class="chart-tab active p" data-metric="weight" onclick="pSetChartMetric('weight')">⚖ Weight</button>
-      <button class="chart-tab p" data-metric="waist" onclick="pSetChartMetric('waist')">Waist</button>
-      <button class="chart-tab p" data-metric="chest" onclick="pSetChartMetric('chest')">Chest</button>
-      <button class="chart-tab p" data-metric="hips" onclick="pSetChartMetric('hips')">Hips</button>
-      <button class="chart-tab p" data-metric="arms" onclick="pSetChartMetric('arms')">Arms</button>
-      <button class="chart-tab p" data-metric="thighs" onclick="pSetChartMetric('thighs')">Thighs</button>
-      <button class="chart-tab p" data-metric="neck" onclick="pSetChartMetric('neck')">Neck</button>
-      <button class="chart-tab p" data-metric="bf" onclick="pSetChartMetric('bf')">BF%</button>
-    </div>
-    <div class="chart-title" id="pChartTitle">Weight Progress (lbs)</div>
-    <canvas id="pWeightChart" height="140"></canvas>
+  <div class="chart-container" id="chartContainer">
+    <div class="chart-title">⚖ Weight Progress (lbs)</div>
+    <canvas id="weightChart" height="140"></canvas>
   </div>
 
-  <div class="weeks-grid" id="weeksGrid"></div>
-
-  <button class="reset-btn" onclick="pResetAll()">↺ Reset Protocol</button>
+  <div id="weeksContainer"></div>
+  <button class="reset-btn" onclick="resetReta()">↺ Reset Retatrutide</button>
 </div>
 
-<!-- ===================== MEASUREMENTS VIEW ===================== -->
-<div class="view" id="viewMeasurements">
-  <div class="header">
-    <div class="label m">Recomp Log</div>
-    <h1>Body Measurements</h1>
-    <p id="mHeaderSub">no entries yet</p>
+<!-- TESA PANEL -->
+<div class="panel" id="panel-tesa">
+  <div class="tesa-stats">
+    <div class="stat-card"><div class="stat-val" id="tesaDone" style="color:var(--orange)">0</div><div class="stat-label">Injections</div></div>
+    <div class="stat-card"><div class="stat-val" id="tesaMg" style="color:var(--orange)">0mg</div><div class="stat-label">mg Used</div></div>
+    <div class="stat-card"><div class="stat-val" id="tesaVials" style="color:var(--orange)">0</div><div class="stat-label">Vials Used</div></div>
   </div>
 
-  <button class="add-btn" onclick="mOpenEntryModal()">+ Log Measurements</button>
-
-  <div class="stats-row three" id="mStatsRow" style="display:none">
-    <div class="stat-card">
-      <div class="stat-val" id="mStatEntries">0</div>
-      <div class="stat-label">Entries</div>
+  <div class="progress-container">
+    <div class="progress-top">
+      <span class="progress-label">TESAMORELIN PROGRESS</span>
+      <span class="progress-count" id="tesaPct" style="color:var(--orange)">0%</span>
     </div>
-    <div class="stat-card">
-      <div class="stat-val" id="mStatWaistDelta">—</div>
-      <div class="stat-label">Waist Δ</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val" id="mStatBF">—</div>
-      <div class="stat-label">Est. BF%</div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="tesaFill" style="width:0%;background:linear-gradient(90deg,#f97316,#ec4899)"></div>
     </div>
   </div>
 
-  <div class="chart-container" id="mChartContainer">
-    <div class="chart-tabs">
-      <button class="chart-tab active m" data-metric="waist" onclick="mSetChartMetric('waist')">Waist</button>
-      <button class="chart-tab m" data-metric="chest" onclick="mSetChartMetric('chest')">Chest</button>
-      <button class="chart-tab m" data-metric="hips" onclick="mSetChartMetric('hips')">Hips</button>
-      <button class="chart-tab m" data-metric="arms" onclick="mSetChartMetric('arms')">Arms</button>
-      <button class="chart-tab m" data-metric="thighs" onclick="mSetChartMetric('thighs')">Thighs</button>
-      <button class="chart-tab m" data-metric="neck" onclick="mSetChartMetric('neck')">Neck</button>
-      <button class="chart-tab m" data-metric="bf" onclick="mSetChartMetric('bf')">BF%</button>
-    </div>
-    <div class="chart-title" id="mChartTitle">Waist Trend (in)</div>
-    <canvas id="mTrendChart" height="140"></canvas>
+  <div class="phases">
+    <div class="phase-pill"><div class="phase-dot" style="background:var(--orange)"></div>1mg/night · 10 units</div>
+    <div class="phase-pill"><div class="phase-dot" style="background:var(--border)"></div>Fri & Sat off</div>
   </div>
 
-  <div id="mEmptyState" class="empty-state">
-    <div class="icon">📏</div>
-    <p>No measurements logged yet.<br>Tap "Log Measurements" to start tracking<br>your weekly recomp progress.</p>
-  </div>
-
-  <div id="mHistorySection" style="display:none">
-    <div class="history-title">History</div>
-    <div id="mHistoryList"></div>
-  </div>
-
-  <div class="footer-links" id="mFooterLinks" style="display:none">
-    <button onclick="mExportCSV()">Export CSV</button>
-    <button onclick="mResetAll()">Reset All</button>
-  </div>
+  <div id="tesaWeeksContainer"></div>
+  <button class="reset-btn" onclick="resetTesa()">↺ Reset Tesamorelin</button>
 </div>
 
-<!-- ===================== TAB BAR ===================== -->
-<div class="tab-bar">
-  <button class="tab-btn active" id="tabBtnProtocol" onclick="switchView('protocol')">
-    <span class="tab-icon">💉</span>
-    <span>Protocol</span>
-  </button>
-  <button class="tab-btn" id="tabBtnMeasurements" onclick="switchView('measurements')">
-    <span class="tab-icon">📏</span>
-    <span>Measurements</span>
-  </button>
-</div>
-
-<!-- ===================== WEIGHT MODAL (protocol) ===================== -->
-<div class="modal-overlay" id="pModalOverlay">
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
   <div class="modal">
-    <div class="modal-title" id="pModalTitle">Week 1 Complete 💉</div>
-    <div class="modal-sub" id="pModalSub">LOG YOUR WEIGHT · 0.5MG DOSE</div>
+    <div class="modal-title" id="modalTitle">Week 1 Complete 💉</div>
+    <div class="modal-sub" id="modalSub">LOG YOUR WEIGHT</div>
     <div class="modal-input-wrap">
-      <input class="modal-input" type="number" id="pModalInput" placeholder="250" step="0.1" min="50" max="500">
+      <input class="modal-input" type="number" id="modalInput" placeholder="250" step="0.1" min="50" max="500">
       <span class="modal-lbs">lbs</span>
     </div>
     <div class="modal-btns">
-      <button class="modal-btn secondary" onclick="pCloseModal()">Skip</button>
-      <button class="modal-btn primary" onclick="pSaveModalWeight()">Save Weight</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== WEEK MEASUREMENTS MODAL (protocol) ===================== -->
-<div class="modal-overlay" id="pMeasModalOverlay">
-  <div class="modal">
-    <div class="modal-title" id="pMeasModalTitle">Week 1 Measurements 📏</div>
-    <div class="modal-sub">TRACK YOUR RECOMP · ALL FIELDS OPTIONAL</div>
-    <div class="bf-banner" id="pBfBanner"></div>
-    <div class="meas-grid">
-      <div class="meas-field"><label>Waist (navel)</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="pMeasWaist" placeholder="34.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Neck</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="pMeasNeck" placeholder="16.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Chest</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="pMeasChest" placeholder="42.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Hips</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="pMeasHips" placeholder="40.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Arms (flexed)</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="pMeasArms" placeholder="15.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Thighs</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="pMeasThighs" placeholder="24.0"><span class="meas-unit">in</span></div></div>
-    </div>
-    <textarea class="meas-notes" id="pMeasNotes" placeholder="Notes (bloat, post-injection day 3, feeling leaner, etc.)"></textarea>
-    <div class="modal-btns">
-      <button class="modal-btn secondary" onclick="pCloseMeasModal()">Skip</button>
-      <button class="modal-btn primary" onclick="pSaveMeasurements()">Save Measurements</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== ENTRY MODAL (measurements) ===================== -->
-<div class="modal-overlay" id="mEntryModalOverlay">
-  <div class="modal">
-    <div class="modal-title" id="mEntryModalTitle">Log Measurements</div>
-    <div class="modal-sub">WEEKLY RECOMP CHECK-IN · ALL FIELDS OPTIONAL</div>
-    <div class="date-row"><label>Date</label><input type="date" id="mEntryDate"></div>
-    <div class="bf-banner" id="mBfBanner"></div>
-    <div class="meas-grid">
-      <div class="meas-field"><label>Waist (navel)</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFWaist" placeholder="34.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Neck</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFNeck" placeholder="16.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Chest</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFChest" placeholder="42.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Hips</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFHips" placeholder="40.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Arms (flexed)</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFArms" placeholder="15.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Thighs</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFThighs" placeholder="24.0"><span class="meas-unit">in</span></div></div>
-      <div class="meas-field"><label>Weight</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFWeight" placeholder="250"><span class="meas-unit">lbs</span></div></div>
-      <div class="meas-field"><label>Height (once)</label><div class="meas-field-wrap"><input class="meas-input" type="number" step="0.1" id="mFHeight" placeholder="70"><span class="meas-unit">in</span></div></div>
-    </div>
-    <textarea class="meas-notes" id="mFNotes" placeholder="Notes (bloat, post-injection day, feeling leaner, etc.)"></textarea>
-    <div class="modal-btns">
-      <button class="modal-btn secondary" onclick="mCloseEntryModal()">Cancel</button>
-      <button class="modal-btn primary" onclick="mSaveEntry()">Save Entry</button>
+      <button class="modal-btn secondary" onclick="closeModal()">Skip</button>
+      <button class="modal-btn primary" onclick="saveModalWeight()">Save Weight</button>
     </div>
   </div>
 </div>
 
 <script>
-  /* ============================================================
-     SHARED
-  ============================================================ */
-  const HEIGHT_KEY = 'retaHeight_v4';
-  function loadJSON(key, fallback) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; } }
-  function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
-
-  function switchView(name) {
-    document.getElementById('viewProtocol').classList.toggle('active', name === 'protocol');
-    document.getElementById('viewMeasurements').classList.toggle('active', name === 'measurements');
-    document.getElementById('tabBtnProtocol').classList.toggle('active', name === 'protocol');
-    document.getElementById('tabBtnMeasurements').classList.toggle('active', name === 'measurements');
-    if (name === 'protocol') pRenderChart(); else mRenderChart();
-  }
-
-  function drawTrendChart(canvasId, entries, lineColor, dotColor) {
-    const canvas = document.getElementById(canvasId);
-    const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const w = canvas.parentElement.clientWidth - 28;
-    const h = 140;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-    ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
-    const vals = entries.map(e => e.value);
-    const minVal = Math.min(...vals) - 1, maxVal = Math.max(...vals) + 1;
-    const range = maxVal - minVal || 1;
-    const padL = 40, padR = 10, padT = 10, padB = 24;
-    const cw = w - padL - padR, ch = h - padT - padB;
-    const toX = i => padL + (i / Math.max(entries.length - 1, 1)) * cw;
-    const toY = v => padT + ch - ((v - minVal) / range) * ch;
-    ctx.strokeStyle = '#2a2a3a'; ctx.lineWidth = 1;
-    for (let i = 0; i <= 3; i++) {
-      const y = padT + (i / 3) * ch;
-      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + cw, y); ctx.stroke();
-      ctx.fillStyle = '#6b6b80'; ctx.font = '9px monospace'; ctx.textAlign = 'right';
-      ctx.fillText((maxVal - (i / 3) * range).toFixed(1), padL - 4, y + 3);
-    }
-    const grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
-    grad.addColorStop(0, lineColor + '40'); grad.addColorStop(1, lineColor + '00');
-    ctx.beginPath(); ctx.moveTo(toX(0), toY(vals[0]));
-    for (let i = 1; i < vals.length; i++) ctx.lineTo(toX(i), toY(vals[i]));
-    ctx.lineTo(toX(vals.length - 1), padT + ch); ctx.lineTo(toX(0), padT + ch);
-    ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(toX(0), toY(vals[0]));
-    for (let i = 1; i < vals.length; i++) ctx.lineTo(toX(i), toY(vals[i]));
-    ctx.strokeStyle = lineColor; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
-    vals.forEach((v, i) => {
-      ctx.beginPath(); ctx.arc(toX(i), toY(v), 4, 0, Math.PI * 2);
-      ctx.fillStyle = dotColor; ctx.fill();
-      ctx.strokeStyle = '#0a0a0f'; ctx.lineWidth = 1.5; ctx.stroke();
-    });
-    ctx.fillStyle = '#6b6b80'; ctx.font = '9px monospace'; ctx.textAlign = 'center';
-    entries.forEach((e, i) => { ctx.fillText(e.label, toX(i), h - 6); });
-  }
-
-  /* ============================================================
-     PROTOCOL VIEW
-  ============================================================ */
-  const protocol = [
-    { week: 1,  dose: 0.5, units: 5,  phase: '#a78bfa' },
+  const retaProtocol = [
+    { week: 1,  dose: 0.5, units: 5,  phase: '#a78bfa', label: 'PHASE 1 — RAMP' },
     { week: 2,  dose: 0.5, units: 5,  phase: '#a78bfa' },
     { week: 3,  dose: 1,   units: 10, phase: '#ff6b6b' },
     { week: 4,  dose: 1,   units: 10, phase: '#ff6b6b' },
@@ -512,447 +223,242 @@
     { week: 8,  dose: 3,   units: 30, phase: '#6c63ff' },
     { week: 9,  dose: 3,   units: 30, phase: '#6c63ff' },
     { week: 10, dose: 3,   units: 30, phase: '#6c63ff' },
-    { week: 11, dose: 4,   units: 40, phase: '#00e5a0' },
+    { week: 11, dose: 4,   units: 40, phase: '#00e5a0', label: 'PHASE 2 — MAINTENANCE' },
     { week: 12, dose: 4,   units: 40, phase: '#00e5a0' },
     { week: 13, dose: 4,   units: 40, phase: '#00e5a0' },
     { week: 14, dose: 4,   units: 40, phase: '#00e5a0' },
     { week: 15, dose: 4,   units: 40, phase: '#00e5a0' },
     { week: 16, dose: 4,   units: 40, phase: '#00e5a0' },
+    { week: 17, dose: 5,   units: 50, phase: '#f97316', label: 'PHASE 3 — EXTENDED (Vial 2)' },
+    { week: 18, dose: 5,   units: 50, phase: '#f97316' },
+    { week: 19, dose: 5,   units: 50, phase: '#f97316' },
+    { week: 20, dose: 5,   units: 50, phase: '#f97316' },
+    { week: 21, dose: 6,   units: 60, phase: '#ec4899' },
+    { week: 22, dose: 6,   units: 60, phase: '#ec4899' },
+    { week: 23, dose: 6,   units: 60, phase: '#ec4899' },
+    { week: 24, dose: 6,   units: 60, phase: '#ec4899' },
   ];
 
-  const PROTO_KEY = 'retaProto_v4';
-  const WEIGHT_KEY = 'retaWeights_v4';
-  const WEEK_MEAS_KEY = 'retaMeasurements_v4';
+  // Tesamorelin: 24 weeks, Mon-Thu + Sat = 5 days on, Fri + Sun = off
+  // Days: 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+  const TESA_ON_DAYS = [1,2,3,4,6]; // Mon Tue Wed Thu Sat
+  const TESA_OFF_DAYS = [0,5]; // Sun Fri
+  const DAY_LABELS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const TESA_WEEKS = 24;
+  const TESA_TOTAL_INJECTIONS = TESA_WEEKS * 5; // 5 per week
 
-  let protoState = loadJSON(PROTO_KEY, {});
-  let weights = loadJSON(WEIGHT_KEY, {});
-  let weekMeasurements = loadJSON(WEEK_MEAS_KEY, {});
-  let pPendingWeekKey = null;
-  let pPendingMeasWeek = null;
-  let pChartMetric = 'weight';
+  const PROTO_KEY = 'retaProto_v6';
+  const WEIGHT_KEY = 'retaWeights_v6';
+  const TESA_KEY = 'tesaState_v1';
 
-  const P_METRIC_LABELS = {
-    weight: 'Weight Progress (lbs)', waist: 'Waist Trend (in)', chest: 'Chest Trend (in)',
-    hips: 'Hips Trend (in)', arms: 'Arms Trend (in)', thighs: 'Thighs Trend (in)',
-    neck: 'Neck Trend (in)', bf: 'Est. Body Fat % (Navy Method)'
-  };
+  function loadProto() { try { const r = localStorage.getItem(PROTO_KEY); return r ? JSON.parse(r) : {}; } catch { return {}; } }
+  function saveProto() { try { localStorage.setItem(PROTO_KEY, JSON.stringify(protoState)); } catch {} }
+  function loadWeights() { try { const r = localStorage.getItem(WEIGHT_KEY); return r ? JSON.parse(r) : {}; } catch { return {}; } }
+  function saveWeights() { try { localStorage.setItem(WEIGHT_KEY, JSON.stringify(weights)); } catch {} }
+  function loadTesa() { try { const r = localStorage.getItem(TESA_KEY); return r ? JSON.parse(r) : {}; } catch { return {}; } }
+  function saveTesa() { try { localStorage.setItem(TESA_KEY, JSON.stringify(tesaState)); } catch {} }
 
-  function pOpenModal(week, dose, units) {
-    pPendingWeekKey = `w${week}`;
-    document.getElementById('pModalTitle').textContent = `Week ${week} Complete 💉`;
-    document.getElementById('pModalSub').textContent = `LOG YOUR WEIGHT · ${dose}MG · DRAW TO ${units} UNITS`;
-    document.getElementById('pModalInput').value = weights[pPendingWeekKey] || '';
-    document.getElementById('pModalOverlay').classList.add('open');
-    setTimeout(() => document.getElementById('pModalInput').focus(), 100);
-  }
-  function pCloseModal() {
-    document.getElementById('pModalOverlay').classList.remove('open');
-    pPendingWeekKey = null;
-    pRender();
-  }
-  function pSaveModalWeight() {
-    const val = parseFloat(document.getElementById('pModalInput').value);
-    if (pPendingWeekKey && val && val >= 50 && val <= 500) {
-      weights[pPendingWeekKey] = val;
-      saveJSON(WEIGHT_KEY, weights);
-    }
-    pCloseModal();
-  }
-  document.getElementById('pModalOverlay').addEventListener('click', function(e) { if (e.target === this) pCloseModal(); });
-  document.getElementById('pModalInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') pSaveModalWeight(); });
+  let protoState = loadProto();
+  let weights = loadWeights();
+  let tesaState = loadTesa();
+  let pendingWeekKey = null;
 
-  function pOpenMeasModal(week) {
-    pPendingMeasWeek = `w${week}`;
-    document.getElementById('pMeasModalTitle').textContent = `Week ${week} Measurements 📏`;
-    const m = weekMeasurements[pPendingMeasWeek] || {};
-    document.getElementById('pMeasWaist').value = m.waist || '';
-    document.getElementById('pMeasNeck').value = m.neck || '';
-    document.getElementById('pMeasChest').value = m.chest || '';
-    document.getElementById('pMeasHips').value = m.hips || '';
-    document.getElementById('pMeasArms').value = m.arms || '';
-    document.getElementById('pMeasThighs').value = m.thighs || '';
-    document.getElementById('pMeasNotes').value = m.notes || '';
-    pUpdateBFBanner();
-    document.getElementById('pMeasModalOverlay').classList.add('open');
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['reta','tesa'][i] === name));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (name === 'tesa') renderTesa();
   }
-  function pCloseMeasModal() {
-    document.getElementById('pMeasModalOverlay').classList.remove('open');
-    pPendingMeasWeek = null;
-    pRender();
-  }
-  function pUpdateBFBanner() {
-    const banner = document.getElementById('pBfBanner');
-    const waist = parseFloat(document.getElementById('pMeasWaist').value);
-    const neck = parseFloat(document.getElementById('pMeasNeck').value);
-    const height = parseFloat(localStorage.getItem(HEIGHT_KEY));
-    if (waist && neck && height && waist > neck) {
-      const bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(height) + 36.76;
-      if (isFinite(bf) && bf > 0 && bf < 60) {
-        banner.style.display = 'block';
-        banner.textContent = `Est. body fat: ${bf.toFixed(1)}% (Navy method)`;
-        return +bf.toFixed(1);
-      }
-    }
-    banner.style.display = 'none';
-    return null;
-  }
-  ['pMeasWaist','pMeasNeck'].forEach(id => document.getElementById(id).addEventListener('input', pUpdateBFBanner));
 
-  function pSaveMeasurements() {
-    if (!pPendingMeasWeek) return;
-    if (!localStorage.getItem(HEIGHT_KEY)) {
-      const h = prompt("One-time setup: what's your height in inches? (needed for body fat % estimate, e.g. 70)");
-      if (h && parseFloat(h) > 0) localStorage.setItem(HEIGHT_KEY, parseFloat(h));
-    }
-    const entry = {
-      waist: parseFloat(document.getElementById('pMeasWaist').value) || null,
-      neck: parseFloat(document.getElementById('pMeasNeck').value) || null,
-      chest: parseFloat(document.getElementById('pMeasChest').value) || null,
-      hips: parseFloat(document.getElementById('pMeasHips').value) || null,
-      arms: parseFloat(document.getElementById('pMeasArms').value) || null,
-      thighs: parseFloat(document.getElementById('pMeasThighs').value) || null,
-      notes: document.getElementById('pMeasNotes').value.trim() || null,
-      bf: pUpdateBFBanner()
-    };
-    if (Object.values(entry).some(v => v !== null)) {
-      weekMeasurements[pPendingMeasWeek] = entry;
-      saveJSON(WEEK_MEAS_KEY, weekMeasurements);
-    }
-    pCloseMeasModal();
+  function openModal(week, dose, units) {
+    pendingWeekKey = `w${week}`;
+    document.getElementById('modalTitle').textContent = `Week ${week} Complete 💉`;
+    document.getElementById('modalSub').textContent = `LOG YOUR WEIGHT · ${dose}MG · ${units} UNITS`;
+    document.getElementById('modalInput').value = weights[pendingWeekKey] || '';
+    document.getElementById('modalOverlay').classList.add('open');
+    setTimeout(() => document.getElementById('modalInput').focus(), 100);
   }
-  document.getElementById('pMeasModalOverlay').addEventListener('click', function(e) { if (e.target === this) pCloseMeasModal(); });
 
-  function pToggleWeek(week) {
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    pendingWeekKey = null;
+    renderReta();
+  }
+
+  function saveModalWeight() {
+    const val = parseFloat(document.getElementById('modalInput').value);
+    if (pendingWeekKey && val && val >= 50 && val <= 500) { weights[pendingWeekKey] = val; saveWeights(); }
+    closeModal();
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+  document.getElementById('modalInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') saveModalWeight(); });
+
+  function toggleWeek(week) {
     const key = `w${week}`;
-    if (protoState[key]) {
-      delete protoState[key]; delete weights[key]; delete weekMeasurements[key];
-      saveJSON(PROTO_KEY, protoState); saveJSON(WEIGHT_KEY, weights); saveJSON(WEEK_MEAS_KEY, weekMeasurements);
-      pRender();
-    } else {
-      protoState[key] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      saveJSON(PROTO_KEY, protoState);
-      const p = protocol[week - 1];
-      pOpenModal(week, p.dose, p.units);
+    if (protoState[key]) { delete protoState[key]; delete weights[key]; saveProto(); saveWeights(); renderReta(); }
+    else {
+      const now = new Date();
+      protoState[key] = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      saveProto();
+      const p = retaProtocol[week - 1];
+      openModal(week, p.dose, p.units);
     }
   }
 
-  function pSetChartMetric(metric) {
-    pChartMetric = metric;
-    document.querySelectorAll('#pChartTabs .chart-tab').forEach(t => t.classList.toggle('active', t.dataset.metric === metric));
-    document.getElementById('pChartTitle').textContent = P_METRIC_LABELS[metric];
-    pRenderChart();
+  function toggleTesa(week, day) {
+    if (TESA_OFF_DAYS.includes(day)) return;
+    const key = `w${week}d${day}`;
+    if (tesaState[key]) delete tesaState[key];
+    else tesaState[key] = true;
+    saveTesa();
+    renderTesa();
   }
 
-  function pGetSeries(metric) {
-    const entries = [];
-    protocol.forEach(({ week }) => {
-      const key = `w${week}`;
-      if (!protoState[key]) return;
-      if (metric === 'weight') { if (weights[key]) entries.push({ value: weights[key], label: 'W' + week }); }
-      else { const m = weekMeasurements[key]; if (m && m[metric] != null) entries.push({ value: m[metric], label: 'W' + week }); }
-    });
-    return entries;
-  }
-
-  function pRender() {
-    const grid = document.getElementById('weeksGrid');
-    grid.innerHTML = '';
+  function renderReta() {
+    const container = document.getElementById('weeksContainer');
+    container.innerHTML = '';
     let doneCount = 0, mgUsed = 0, currentDose = '—';
+    const weightEntries = [];
+    let currentGrid = null;
 
-    protocol.forEach(({ week, dose, units, phase }) => {
+    retaProtocol.forEach(({ week, dose, units, phase, label }) => {
       const key = `w${week}`;
       const done = !!protoState[key];
       const w = weights[key];
-      const m = weekMeasurements[key];
       if (done) { doneCount++; mgUsed = +(mgUsed + dose).toFixed(1); currentDose = dose + 'mg'; }
+      if (done && w) weightEntries.push({ week, weight: w });
+
+      if (label) {
+        const header = document.createElement('div');
+        header.className = 'phase-header';
+        header.textContent = label;
+        container.appendChild(header);
+        currentGrid = document.createElement('div');
+        currentGrid.className = 'weeks-grid';
+        container.appendChild(currentGrid);
+      }
 
       const card = document.createElement('div');
       card.className = 'week-card' + (done ? ' done' : '');
-
-      let logHtml = '';
-      if (done) {
-        logHtml = `
-          <div class="log-row">
-            <div class="log-line">
-              ${w ? `<span style="color:var(--green);font-weight:600">${w} lbs</span>` : `<span style="color:var(--muted)">no weight</span>`}
-              <span class="date-tag">${protoState[key] || ''}</span>
-            </div>
-            ${m ? `<div style="margin-top:4px;color:var(--muted);font-size:10px">${[
-                m.waist ? `waist ${m.waist}"` : '', m.chest ? `chest ${m.chest}"` : '', m.hips ? `hips ${m.hips}"` : '',
-                m.arms ? `arms ${m.arms}"` : '', m.thighs ? `thighs ${m.thighs}"` : '', m.neck ? `neck ${m.neck}"` : ''
-              ].filter(Boolean).join(' · ')}</div>` : ''}
-            <div class="log-btns">
-              ${!w ? `<button class="log-btn" onclick="pOpenModal(${week},${dose},${units})">+ WEIGHT</button>` : ''}
-              <button class="log-btn meas" onclick="pOpenMeasModal(${week})">${m ? '✎ EDIT MEASUREMENTS' : '+ MEASUREMENTS'}</button>
-            </div>
-          </div>
-        `;
-      }
-
       card.innerHTML = `
         <div class="phase-stripe" style="background:${phase}"></div>
         <div class="week-top">
           <span class="week-num">WEEK ${String(week).padStart(2,'0')}</span>
-          <div class="check-circle" onclick="pToggleWeek(${week})">
+          <div class="check-circle" onclick="toggleWeek(${week})">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </div>
         <div class="dose-tag">${dose}mg</div>
         <div class="dose-unit">retatrutide</div>
         <div class="syringe-tip">draw to ${units} units</div>
-        ${logHtml}
+        ${done ? `
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            ${w ? `<span style="color:var(--green);font-size:12px;font-weight:600">${w} lbs</span>` : `<span style="color:var(--muted);font-size:10px">no weight</span>`}
+            <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted)">${protoState[key]||''}</span>
+          </div>
+          ${!w ? `<div style="margin-top:6px"><button onclick="openModal(${week},${dose},${units})" style="background:rgba(108,99,255,0.15);border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-family:'Space Mono',monospace;font-size:9px;padding:4px 8px;cursor:pointer">+ ADD WEIGHT</button></div>` : ''}
+        ` : ''}
       `;
-      grid.appendChild(card);
+      currentGrid.appendChild(card);
     });
 
-    if (doneCount < 16 && currentDose === '—') currentDose = protocol[doneCount]?.dose + 'mg next';
-    const pct = Math.round((doneCount / 16) * 100);
-    document.getElementById('statWeeks').textContent = `${doneCount}/16`;
+    if (doneCount < 24 && currentDose === '—') currentDose = retaProtocol[doneCount]?.dose + 'mg next';
+    const pct = Math.round((doneCount / 24) * 100);
+    document.getElementById('statWeeks').textContent = `${doneCount}/24`;
     document.getElementById('statMg').textContent = `${mgUsed}mg`;
     document.getElementById('statDose').textContent = currentDose;
     document.getElementById('progressPct').textContent = `${pct}%`;
     document.getElementById('progressFill').style.width = pct + '%';
 
-    const entries = pGetSeries('weight');
     const lostEl = document.getElementById('statLost');
-    if (entries.length >= 2) {
-      const diff = +(entries[entries.length - 1].value - entries[0].value).toFixed(1);
-      lostEl.textContent = (diff <= 0 ? '' : '+') + diff + ' lbs';
-      lostEl.style.color = diff < 0 ? 'var(--green)' : diff > 0 ? '#ff6b6b' : 'var(--muted)';
-    } else if (entries.length === 1) {
-      lostEl.textContent = entries[0].value + ' lbs';
-      lostEl.style.color = 'var(--muted)';
-    } else {
-      lostEl.textContent = '—'; lostEl.style.color = 'var(--green)';
-    }
+    if (weightEntries.length >= 2) {
+      const diff = +(weightEntries[weightEntries.length-1].weight - weightEntries[0].weight).toFixed(1);
+      lostEl.textContent = (diff<=0?'':'+')+diff+' lbs';
+      lostEl.style.color = diff<0?'var(--green)':diff>0?'#ff6b6b':'var(--muted)';
+    } else if (weightEntries.length===1) {
+      lostEl.textContent = weightEntries[0].weight+' lbs'; lostEl.style.color='var(--muted)';
+    } else { lostEl.textContent='—'; lostEl.style.color='var(--green)'; }
 
-    pRenderChart();
+    const chartEl = document.getElementById('chartContainer');
+    if (weightEntries.length >= 2) { chartEl.style.display='block'; drawChart(weightEntries); }
+    else chartEl.style.display='none';
   }
 
-  function pRenderChart() {
-    const chartEl = document.getElementById('pChartContainer');
-    const entries = pGetSeries(pChartMetric);
-    if (entries.length >= 2) { chartEl.style.display = 'block'; drawTrendChart('pWeightChart', entries, '#6c63ff', '#00e5a0'); }
-    else chartEl.style.display = 'none';
-  }
+  function renderTesa() {
+    const container = document.getElementById('tesaWeeksContainer');
+    container.innerHTML = '';
+    let doneCount = 0;
 
-  function pResetAll() {
-    if (confirm('Reset the protocol tracker? This clears weeks, weights and measurements logged there.')) {
-      protoState = {}; weights = {}; weekMeasurements = {};
-      saveJSON(PROTO_KEY, protoState); saveJSON(WEIGHT_KEY, weights); saveJSON(WEEK_MEAS_KEY, weekMeasurements);
-      pRender();
-    }
-  }
+    for (let week = 1; week <= TESA_WEEKS; week++) {
+      const block = document.createElement('div');
+      block.className = 'tesa-week-block';
+      const title = document.createElement('div');
+      title.className = 'tesa-week-title';
+      title.textContent = `Week ${week}`;
+      block.appendChild(title);
+      const grid = document.createElement('div');
+      grid.className = 'tesa-days';
 
-  /* ============================================================
-     MEASUREMENTS VIEW (standalone log)
-  ============================================================ */
-  const DATA_KEY = 'bodyMeasurements_v1';
-  let mEntries = loadJSON(DATA_KEY, []);
-  let mEditingId = null;
-  let mChartMetric = 'waist';
+      for (let day = 0; day < 7; day++) {
+        const isOff = TESA_OFF_DAYS.includes(day);
+        const key = `w${week}d${day}`;
+        const done = !isOff && !!tesaState[key];
+        if (done) doneCount++;
 
-  const M_METRIC_LABELS = {
-    waist: 'Waist Trend (in)', chest: 'Chest Trend (in)', hips: 'Hips Trend (in)',
-    arms: 'Arms Trend (in)', thighs: 'Thighs Trend (in)', neck: 'Neck Trend (in)',
-    bf: 'Est. Body Fat % (Navy Method)'
-  };
-
-  function mTodayStr() { return new Date().toISOString().slice(0, 10); }
-
-  function mCalcBF(waist, neck, height) {
-    if (!waist || !neck || !height || waist <= neck) return null;
-    const bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(height) + 36.76;
-    return isFinite(bf) && bf > 0 && bf < 60 ? +bf.toFixed(1) : null;
-  }
-
-  function mUpdateBFBanner() {
-    const banner = document.getElementById('mBfBanner');
-    const waist = parseFloat(document.getElementById('mFWaist').value);
-    const neck = parseFloat(document.getElementById('mFNeck').value);
-    const height = parseFloat(document.getElementById('mFHeight').value) || parseFloat(localStorage.getItem(HEIGHT_KEY));
-    const bf = mCalcBF(waist, neck, height);
-    if (bf) { banner.style.display = 'block'; banner.textContent = `Est. body fat: ${bf}% (Navy method)`; }
-    else banner.style.display = 'none';
-    return bf;
-  }
-  ['mFWaist','mFNeck','mFHeight'].forEach(id => document.getElementById(id).addEventListener('input', mUpdateBFBanner));
-
-  function mOpenEntryModal(id) {
-    mEditingId = id || null;
-    const storedHeight = localStorage.getItem(HEIGHT_KEY);
-    if (mEditingId) {
-      const e = mEntries.find(x => x.id === mEditingId);
-      document.getElementById('mEntryModalTitle').textContent = 'Edit Entry';
-      document.getElementById('mEntryDate').value = e.date;
-      document.getElementById('mFWaist').value = e.waist || '';
-      document.getElementById('mFNeck').value = e.neck || '';
-      document.getElementById('mFChest').value = e.chest || '';
-      document.getElementById('mFHips').value = e.hips || '';
-      document.getElementById('mFArms').value = e.arms || '';
-      document.getElementById('mFThighs').value = e.thighs || '';
-      document.getElementById('mFWeight').value = e.weight || '';
-      document.getElementById('mFHeight').value = storedHeight || '';
-      document.getElementById('mFNotes').value = e.notes || '';
-    } else {
-      document.getElementById('mEntryModalTitle').textContent = 'Log Measurements';
-      document.getElementById('mEntryDate').value = mTodayStr();
-      ['mFWaist','mFNeck','mFChest','mFHips','mFArms','mFThighs','mFWeight','mFNotes'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('mFHeight').value = storedHeight || '';
-    }
-    mUpdateBFBanner();
-    document.getElementById('mEntryModalOverlay').classList.add('open');
-  }
-  function mCloseEntryModal() {
-    document.getElementById('mEntryModalOverlay').classList.remove('open');
-    mEditingId = null;
-  }
-  document.getElementById('mEntryModalOverlay').addEventListener('click', function(e) { if (e.target === this) mCloseEntryModal(); });
-
-  function mSaveEntry() {
-    const date = document.getElementById('mEntryDate').value || mTodayStr();
-    const height = parseFloat(document.getElementById('mFHeight').value);
-    if (height > 0) localStorage.setItem(HEIGHT_KEY, height);
-    const waist = parseFloat(document.getElementById('mFWaist').value) || null;
-    const neck = parseFloat(document.getElementById('mFNeck').value) || null;
-    const entry = {
-      id: mEditingId || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
-      date, waist, neck,
-      chest: parseFloat(document.getElementById('mFChest').value) || null,
-      hips: parseFloat(document.getElementById('mFHips').value) || null,
-      arms: parseFloat(document.getElementById('mFArms').value) || null,
-      thighs: parseFloat(document.getElementById('mFThighs').value) || null,
-      weight: parseFloat(document.getElementById('mFWeight').value) || null,
-      notes: document.getElementById('mFNotes').value.trim() || null,
-      bf: mCalcBF(waist, neck, height || parseFloat(localStorage.getItem(HEIGHT_KEY)))
-    };
-    const hasData = ['waist','neck','chest','hips','arms','thighs','weight','notes'].some(k => entry[k] !== null);
-    if (!hasData) { mCloseEntryModal(); return; }
-    if (mEditingId) { const idx = mEntries.findIndex(x => x.id === mEditingId); mEntries[idx] = entry; }
-    else mEntries.push(entry);
-    mEntries.sort((a, b) => a.date.localeCompare(b.date));
-    saveJSON(DATA_KEY, mEntries);
-    mCloseEntryModal();
-    mRender();
-  }
-
-  function mDeleteEntry(id) {
-    if (!confirm('Delete this entry?')) return;
-    mEntries = mEntries.filter(e => e.id !== id);
-    saveJSON(DATA_KEY, mEntries);
-    mRender();
-  }
-
-  function mSetChartMetric(metric) {
-    mChartMetric = metric;
-    document.querySelectorAll('#viewMeasurements .chart-tab').forEach(t => t.classList.toggle('active', t.dataset.metric === metric));
-    document.getElementById('mChartTitle').textContent = M_METRIC_LABELS[metric];
-    mRenderChart();
-  }
-
-  function mFmtDate(dstr) {
-    const d = new Date(dstr + 'T00:00:00');
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  }
-
-  function mRender() {
-    const has = mEntries.length > 0;
-    document.getElementById('mEmptyState').style.display = has ? 'none' : 'block';
-    document.getElementById('mHistorySection').style.display = has ? 'block' : 'none';
-    document.getElementById('mStatsRow').style.display = has ? 'grid' : 'none';
-    document.getElementById('mFooterLinks').style.display = has ? 'flex' : 'none';
-    document.getElementById('mHeaderSub').textContent = has
-      ? `${mEntries.length} ${mEntries.length === 1 ? 'entry' : 'entries'} · last logged ${mFmtDate(mEntries[mEntries.length - 1].date)}`
-      : 'no entries yet';
-
-    if (has) {
-      document.getElementById('mStatEntries').textContent = mEntries.length;
-      const waistSeries = mEntries.filter(e => e.waist != null);
-      if (waistSeries.length >= 2) {
-        const diff = +(waistSeries[waistSeries.length - 1].waist - waistSeries[0].waist).toFixed(1);
-        const el = document.getElementById('mStatWaistDelta');
-        el.textContent = (diff <= 0 ? '' : '+') + diff + ' in';
-        el.style.color = diff < 0 ? 'var(--green)' : diff > 0 ? 'var(--red)' : 'var(--muted)';
-      } else {
-        document.getElementById('mStatWaistDelta').textContent = '—';
-        document.getElementById('mStatWaistDelta').style.color = 'var(--accent)';
-      }
-      const bfSeries = mEntries.filter(e => e.bf != null);
-      document.getElementById('mStatBF').textContent = bfSeries.length ? bfSeries[bfSeries.length - 1].bf + '%' : '—';
-    }
-
-    const list = document.getElementById('mHistoryList');
-    list.innerHTML = '';
-    [...mEntries].reverse().forEach(e => {
-      const fieldParts = [
-        e.weight ? `<span>weight <b>${e.weight}</b> lbs</span>` : '',
-        e.waist ? `<span>waist <b>${e.waist}</b>"</span>` : '',
-        e.chest ? `<span>chest <b>${e.chest}</b>"</span>` : '',
-        e.hips ? `<span>hips <b>${e.hips}</b>"</span>` : '',
-        e.arms ? `<span>arms <b>${e.arms}</b>"</span>` : '',
-        e.thighs ? `<span>thighs <b>${e.thighs}</b>"</span>` : '',
-        e.neck ? `<span>neck <b>${e.neck}</b>"</span>` : '',
-        e.bf ? `<span>BF <b>${e.bf}%</b></span>` : ''
-      ].filter(Boolean).join('');
-      const div = document.createElement('div');
-      div.className = 'entry-card';
-      div.innerHTML = `
-        <div class="entry-top">
-          <span class="entry-date">${mFmtDate(e.date)}</span>
-          <div class="entry-actions">
-            <button onclick="mOpenEntryModal('${e.id}')">✎ Edit</button>
-            <button onclick="mDeleteEntry('${e.id}')">🗑</button>
+        const dayEl = document.createElement('div');
+        dayEl.className = 'tesa-day';
+        dayEl.innerHTML = `
+          <span class="tesa-day-label">${DAY_LABELS[day]}</span>
+          <div class="tesa-dot ${isOff ? 'off' : done ? 'done' : 'active'}" onclick="toggleTesa(${week},${day})">
+            ${isOff ? '<span style="font-size:7px;color:var(--muted)">off</span>' : `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" style="opacity:${done?1:0}"><path d="M2 6l3 3 5-5" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
           </div>
-        </div>
-        <div class="entry-fields">${fieldParts || '<span class="mut">no measurements</span>'}</div>
-        ${e.notes ? `<div class="entry-notes">${e.notes}</div>` : ''}
-      `;
-      list.appendChild(div);
-    });
+        `;
+        grid.appendChild(dayEl);
+      }
 
-    mRenderChart();
-  }
-
-  function mRenderChart() {
-    const chartEl = document.getElementById('mChartContainer');
-    const series = mEntries.filter(e => e[mChartMetric] != null).map(e => {
-      const d = new Date(e.date + 'T00:00:00');
-      return { value: e[mChartMetric], label: `${d.getMonth()+1}/${d.getDate()}` };
-    });
-    if (series.length >= 2) { chartEl.style.display = 'block'; drawTrendChart('mTrendChart', series, '#00e5a0', '#6c63ff'); }
-    else chartEl.style.display = 'none';
-  }
-
-  function mExportCSV() {
-    const headers = ['date','weight','waist','chest','hips','arms','thighs','neck','bf','notes'];
-    const rows = mEntries.map(e => headers.map(h => {
-      const v = e[h];
-      if (v == null) return '';
-      const s = String(v).replace(/"/g, '""');
-      return s.includes(',') ? `"${s}"` : s;
-    }).join(','));
-    const csv = [headers.join(','), ...rows].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'body-measurements.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function mResetAll() {
-    if (confirm('Delete all measurement history? This cannot be undone.')) {
-      mEntries = [];
-      saveJSON(DATA_KEY, mEntries);
-      mRender();
+      block.appendChild(grid);
+      container.appendChild(block);
     }
+
+    const total = TESA_WEEKS * 5;
+    const pct = Math.round((doneCount / total) * 100);
+    const mgUsed = doneCount * 1;
+    const vialsUsed = (mgUsed / 5).toFixed(1);
+    document.getElementById('tesaDone').textContent = doneCount;
+    document.getElementById('tesaMg').textContent = mgUsed + 'mg';
+    document.getElementById('tesaVials').textContent = vialsUsed;
+    document.getElementById('tesaPct').textContent = pct + '%';
+    document.getElementById('tesaFill').style.width = pct + '%';
   }
 
-  /* ============================================================
-     INIT
-  ============================================================ */
-  pRender();
-  mRender();
+  function drawChart(entries) {
+    const canvas = document.getElementById('weightChart');
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.parentElement.clientWidth - 28, h = 140;
+    canvas.width = w*dpr; canvas.height = h*dpr;
+    canvas.style.width = w+'px'; canvas.style.height = h+'px';
+    ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const vals = entries.map(e=>e.weight);
+    const minVal = Math.min(...vals)-2, maxVal = Math.max(...vals)+2, range = maxVal-minVal||1;
+    const padL=40,padR=10,padT=10,padB=24,cw=w-padL-padR,ch=h-padT-padB;
+    const toX = i => padL+(i/Math.max(entries.length-1,1))*cw;
+    const toY = v => padT+ch-((v-minVal)/range)*ch;
+    ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=1;
+    for(let i=0;i<=3;i++){const y=padT+(i/3)*ch;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();ctx.fillStyle='#6b6b80';ctx.font='9px monospace';ctx.textAlign='right';ctx.fillText((maxVal-(i/3)*range).toFixed(0),padL-4,y+3);}
+    const grad=ctx.createLinearGradient(0,padT,0,padT+ch);grad.addColorStop(0,'rgba(108,99,255,0.25)');grad.addColorStop(1,'rgba(108,99,255,0)');
+    ctx.beginPath();ctx.moveTo(toX(0),toY(vals[0]));for(let i=1;i<vals.length;i++)ctx.lineTo(toX(i),toY(vals[i]));ctx.lineTo(toX(vals.length-1),padT+ch);ctx.lineTo(toX(0),padT+ch);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+    ctx.beginPath();ctx.moveTo(toX(0),toY(vals[0]));for(let i=1;i<vals.length;i++)ctx.lineTo(toX(i),toY(vals[i]));ctx.strokeStyle='#6c63ff';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+    vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(toX(i),toY(v),4,0,Math.PI*2);ctx.fillStyle='#00e5a0';ctx.fill();ctx.strokeStyle='#0a0a0f';ctx.lineWidth=1.5;ctx.stroke();});
+    ctx.fillStyle='#6b6b80';ctx.font='9px monospace';ctx.textAlign='center';
+    entries.forEach((e,i)=>ctx.fillText('W'+e.week,toX(i),h-6));
+  }
+
+  function resetReta() { if(confirm('Reset retatrutide data?')){protoState={};weights={};saveProto();saveWeights();renderReta();} }
+  function resetTesa() { if(confirm('Reset tesamorelin data?')){tesaState={};saveTesa();renderTesa();} }
+
+  renderReta();
 </script>
 </body>
 </html>
