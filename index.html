@@ -3,119 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Retatrutide Protocol — Josh</title>
+<title>Josh's Protocol Tracker</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  * { margin:0; padding:0; box-sizing:border-box; }
   :root {
-    --bg: #0a0a0f;
-    --surface: #13131a;
-    --card: #1a1a24;
-    --border: #2a2a3a;
-    --accent: #6c63ff;
-    --green: #00e5a0;
-    --green-dim: rgba(0, 229, 160, 0.12);
-    --orange: #f97316;
-    --orange-dim: rgba(249, 115, 22, 0.12);
-    --text: #e8e8f0;
-    --muted: #6b6b80;
+    --bg:#0a0a0f; --surface:#13131a; --card:#1a1a24; --border:#2a2a3a;
+    --accent:#6c63ff; --green:#00e5a0; --green-dim:rgba(0,229,160,0.12);
+    --orange:#f97316; --orange-dim:rgba(249,115,22,0.12);
+    --text:#e8e8f0; --muted:#6b6b80;
   }
+  body { background:var(--bg); color:var(--text); font-family:'Space Grotesk',sans-serif; min-height:100vh; padding:24px 16px 60px; }
+  .header { text-align:center; margin-bottom:28px; }
+  .header .label { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
+  .header h1 { font-size:clamp(22px,5vw,30px); font-weight:700; letter-spacing:-0.5px; }
+  .header p { color:var(--muted); font-size:12px; margin-top:6px; font-family:'Space Mono',monospace; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Space Grotesk', sans-serif;
-    min-height: 100vh;
-    padding: 24px 16px 60px;
-  }
+  .tabs { display:flex; gap:6px; margin-bottom:24px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:4px; }
+  .tab { flex:1; padding:10px 4px; border:none; border-radius:9px; background:transparent; color:var(--muted); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1px; cursor:pointer; transition:all 0.2s; text-transform:uppercase; }
+  .tab.active { background:var(--card); color:var(--text); border:1px solid var(--border); }
+  .panel { display:none; }
+  .panel.active { display:block; }
 
-  .header { text-align: center; margin-bottom: 28px; }
-  .header .label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
-  .header h1 { font-size: clamp(22px, 5vw, 30px); font-weight: 700; letter-spacing: -0.5px; }
-  .header p { color: var(--muted); font-size: 12px; margin-top: 6px; font-family: 'Space Mono', monospace; }
+  .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:20px; }
+  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 8px; text-align:center; }
+  .stat-val { font-family:'Space Mono',monospace; font-size:15px; font-weight:700; color:var(--accent); margin-bottom:3px; }
+  .stat-val.green { color:var(--green); }
+  .stat-label { font-size:9px; color:var(--muted); font-family:'Space Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
 
-  /* Tabs */
-  .tabs { display: flex; gap: 6px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
-  .tab { flex: 1; padding: 10px 4px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
-  .tab.active { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-  .panel { display: none; }
-  .panel.active { display: block; }
+  .progress-container { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:20px; }
+  .progress-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .progress-label { font-size:11px; color:var(--muted); font-family:'Space Mono',monospace; }
+  .progress-count { font-size:12px; font-weight:600; color:var(--green); font-family:'Space Mono',monospace; }
+  .progress-bar-bg { background:var(--border); border-radius:99px; height:5px; overflow:hidden; }
+  .progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--green)); border-radius:99px; transition:width 0.4s ease; }
 
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
-  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; }
-  .stat-val { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .stat-val.green { color: var(--green); }
-  .stat-label { font-size: 9px; color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
+  .phases { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
+  .phase-pill { display:flex; align-items:center; gap:5px; background:var(--surface); border:1px solid var(--border); border-radius:99px; padding:4px 10px; font-size:10px; font-family:'Space Mono',monospace; color:var(--muted); }
+  .phase-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
 
-  .progress-container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
-  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .progress-label { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
-  .progress-count { font-size: 12px; font-weight: 600; color: var(--green); font-family: 'Space Mono', monospace; }
-  .progress-bar-bg { background: var(--border); border-radius: 99px; height: 5px; overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 99px; transition: width 0.4s ease; }
+  .chart-container { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:20px; display:none; }
+  .chart-title { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
 
-  .phases { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
-  .phase-pill { display: flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 4px 10px; font-size: 10px; font-family: 'Space Mono', monospace; color: var(--muted); }
-  .phase-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .phase-header { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:8px 4px; margin-top:16px; margin-bottom:8px; border-bottom:1px solid var(--border); }
+  .weeks-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
 
-  .chart-container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 20px; display: none; }
-  .chart-title { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .week-card { background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:13px; position:relative; overflow:hidden; transition:border-color 0.2s,background 0.2s; }
+  .week-card.done { background:var(--green-dim); border-color:var(--green); }
+  .week-card.done .week-num { color:var(--green); }
+  .phase-stripe { position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:14px 0 0 14px; }
+  .week-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .week-num { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:1px; }
+  .check-circle { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; flex-shrink:0; -webkit-tap-highlight-color:transparent; user-select:none; }
+  .check-circle:active { transform:scale(0.9); }
+  .week-card.done .check-circle { background:var(--green); border-color:var(--green); }
+  .check-circle svg { opacity:0; transition:opacity 0.2s; }
+  .week-card.done .check-circle svg { opacity:1; }
+  .dose-tag { font-size:20px; font-weight:700; letter-spacing:-0.5px; color:var(--text); line-height:1; }
+  .week-card.done .dose-tag { opacity:0.5; }
+  .dose-unit { font-size:10px; color:var(--muted); font-family:'Space Mono',monospace; margin-top:1px; }
+  .syringe-tip { font-size:10px; color:var(--accent); font-family:'Space Mono',monospace; margin-top:3px; }
 
-  .phase-header { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 8px 4px; margin-top: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .meas-summary { font-size:9px; color:var(--muted); font-family:'Space Mono',monospace; margin-top:4px; line-height:1.5; }
+  .meas-btn { margin-top:8px; background:rgba(108,99,255,0.15); border:1px solid var(--accent); border-radius:6px; color:var(--accent); font-family:'Space Mono',monospace; font-size:9px; padding:4px 8px; cursor:pointer; letter-spacing:1px; }
+  .bf-badge { display:inline-block; background:rgba(0,229,160,0.15); border:1px solid var(--green); border-radius:6px; color:var(--green); font-family:'Space Mono',monospace; font-size:9px; padding:3px 7px; margin-top:4px; }
 
-  .weeks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  /* Tesa */
+  .tesa-week-block { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .tesa-week-title { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; }
+  .tesa-days { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .tesa-day { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .tesa-day-label { font-family:'Space Mono',monospace; font-size:8px; color:var(--muted); text-transform:uppercase; }
+  .tesa-dot { width:28px; height:28px; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; -webkit-tap-highlight-color:transparent; }
+  .tesa-dot.active { border-color:var(--orange); }
+  .tesa-dot.done { background:var(--orange); border-color:var(--orange); }
+  .tesa-dot svg { opacity:0; }
+  .tesa-dot.done svg { opacity:1; }
+  .tesa-dot.off { background:rgba(255,255,255,0.03); border-color:var(--border); cursor:default; }
+  .tesa-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px; }
 
-  .week-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px; position: relative; overflow: hidden; transition: border-color 0.2s, background 0.2s; }
-  .week-card.done { background: var(--green-dim); border-color: var(--green); }
-  .week-card.done .week-num { color: var(--green); }
-  .phase-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 14px 0 0 14px; }
-  .week-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .week-num { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; }
-  .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-  .check-circle:active { transform: scale(0.9); }
-  .week-card.done .check-circle { background: var(--green); border-color: var(--green); }
-  .check-circle svg { opacity: 0; transition: opacity 0.2s; }
-  .week-card.done .check-circle svg { opacity: 1; }
-  .dose-tag { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); line-height: 1; }
-  .week-card.done .dose-tag { opacity: 0.5; }
-  .dose-unit { font-size: 10px; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 1px; }
-  .syringe-tip { font-size: 10px; color: var(--accent); font-family: 'Space Mono', monospace; margin-top: 3px; }
+  .reset-btn { display:block; width:100%; background:transparent; border:1px solid var(--border); border-radius:10px; color:var(--muted); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:1px; padding:12px; cursor:pointer; margin-top:20px; text-transform:uppercase; transition:border-color 0.2s,color 0.2s; }
+  .reset-btn:hover { border-color:#ff6b6b; color:#ff6b6b; }
 
-  /* Tesamorelin panel */
-  .tesa-week-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-  .tesa-week-title { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
-  .tesa-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .tesa-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .tesa-day-label { font-family: 'Space Mono', monospace; font-size: 8px; color: var(--muted); text-transform: uppercase; }
-  .tesa-dot { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; -webkit-tap-highlight-color: transparent; font-size: 10px; }
-  .tesa-dot.active { border-color: var(--orange); }
-  .tesa-dot.done { background: var(--orange); border-color: var(--orange); }
-  .tesa-dot.done svg { opacity: 1 !important; }
-  .tesa-dot svg { opacity: 0; }
-  .tesa-dot.off { background: rgba(255,255,255,0.03); border-color: var(--border); cursor: default; }
-  .tesa-dot.off-label { font-size: 7px; color: var(--muted); }
+  /* Modals */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:100; align-items:flex-end; justify-content:center; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--surface); border:1px solid var(--border); border-radius:20px 20px 0 0; padding:24px 20px 36px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; }
+  .modal-title { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .modal-sub { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:16px; }
 
-  .tesa-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  /* Weight modal */
+  .modal-input-wrap { position:relative; margin-bottom:16px; }
+  .modal-input { width:100%; background:var(--card); border:1.5px solid var(--border); border-radius:12px; color:var(--text); font-family:'Space Mono',monospace; font-size:22px; padding:14px 52px 14px 16px; outline:none; transition:border-color 0.2s; -webkit-appearance:none; }
+  .modal-input:focus { border-color:var(--accent); }
+  .modal-lbs { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-family:'Space Mono',monospace; font-size:13px; color:var(--muted); }
 
-  .reset-btn { display: block; width: 100%; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; padding: 12px; cursor: pointer; margin-top: 20px; text-transform: uppercase; transition: border-color 0.2s, color 0.2s; }
-  .reset-btn:hover { border-color: #ff6b6b; color: #ff6b6b; }
+  /* Measurements modal */
+  .meas-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .meas-field-wrap { display:flex; flex-direction:column; gap:4px; }
+  .meas-label { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+  .meas-input-row { position:relative; }
+  .meas-input { width:100%; background:var(--card); border:1.5px solid var(--border); border-radius:10px; color:var(--text); font-family:'Space Mono',monospace; font-size:16px; padding:10px 28px 10px 12px; outline:none; transition:border-color 0.2s; -webkit-appearance:none; }
+  .meas-input:focus { border-color:var(--accent); }
+  .meas-unit { position:absolute; right:10px; top:50%; transform:translateY(-50%); font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); }
+  .bf-display { background:rgba(0,229,160,0.1); border:1px solid var(--green); border-radius:10px; padding:10px 14px; font-family:'Space Mono',monospace; font-size:13px; color:var(--green); margin-bottom:14px; text-align:center; }
+  .notes-input { width:100%; background:var(--card); border:1.5px solid var(--border); border-radius:10px; color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:13px; padding:10px 12px; outline:none; resize:none; height:70px; margin-bottom:14px; transition:border-color 0.2s; }
+  .notes-input:focus { border-color:var(--accent); }
+  .notes-input::placeholder { color:var(--muted); }
 
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; align-items: flex-end; justify-content: center; }
-  .modal-overlay.open { display: flex; }
-  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 20px 20px 0 0; padding: 24px 20px 36px; width: 100%; max-width: 480px; }
-  .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .modal-sub { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 20px; }
-  .modal-input-wrap { position: relative; margin-bottom: 16px; }
-  .modal-input { width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Space Mono', monospace; font-size: 22px; padding: 14px 52px 14px 16px; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
-  .modal-input:focus { border-color: var(--accent); }
-  .modal-lbs { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-family: 'Space Mono', monospace; font-size: 13px; color: var(--muted); }
-  .modal-btns { display: flex; gap: 10px; }
-  .modal-btn { flex: 1; padding: 14px; border-radius: 12px; border: none; font-family: 'Space Mono', monospace; font-size: 12px; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; transition: opacity 0.2s; }
-  .modal-btn:active { opacity: 0.7; }
-  .modal-btn.primary { background: var(--green); color: #0a0a0f; font-weight: 700; }
-  .modal-btn.secondary { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+  .modal-btns { display:flex; gap:10px; }
+  .modal-btn { flex:1; padding:14px; border-radius:12px; border:none; font-family:'Space Mono',monospace; font-size:12px; cursor:pointer; letter-spacing:1px; text-transform:uppercase; transition:opacity 0.2s; }
+  .modal-btn:active { opacity:0.7; }
+  .modal-btn.primary { background:var(--green); color:#0a0a0f; font-weight:700; }
+  .modal-btn.secondary { background:var(--card); color:var(--muted); border:1px solid var(--border); }
 </style>
 </head>
 <body>
@@ -126,7 +126,6 @@
   <p>Retatrutide · Tesamorelin · Wolverine</p>
 </div>
 
-<!-- Tabs -->
 <div class="tabs">
   <button class="tab active" onclick="switchTab('reta')">💉 Reta</button>
   <button class="tab" onclick="switchTab('tesa')">🧬 Tesa</button>
@@ -142,10 +141,7 @@
   </div>
 
   <div class="progress-container">
-    <div class="progress-top">
-      <span class="progress-label">OVERALL PROGRESS</span>
-      <span class="progress-count" id="progressPct">0%</span>
-    </div>
+    <div class="progress-top"><span class="progress-label">OVERALL PROGRESS</span><span class="progress-count" id="progressPct">0%</span></div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
   </div>
 
@@ -175,290 +171,407 @@
     <div class="stat-card"><div class="stat-val" id="tesaMg" style="color:var(--orange)">0mg</div><div class="stat-label">mg Used</div></div>
     <div class="stat-card"><div class="stat-val" id="tesaVials" style="color:var(--orange)">0</div><div class="stat-label">Vials Used</div></div>
   </div>
-
   <div class="progress-container">
-    <div class="progress-top">
-      <span class="progress-label">TESAMORELIN PROGRESS</span>
-      <span class="progress-count" id="tesaPct" style="color:var(--orange)">0%</span>
-    </div>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="tesaFill" style="width:0%;background:linear-gradient(90deg,#f97316,#ec4899)"></div>
-    </div>
+    <div class="progress-top"><span class="progress-label">TESAMORELIN PROGRESS</span><span class="progress-count" id="tesaPct" style="color:var(--orange)">0%</span></div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="tesaFill" style="width:0%;background:linear-gradient(90deg,#f97316,#ec4899)"></div></div>
   </div>
-
   <div class="phases">
-    <div class="phase-pill"><div class="phase-dot" style="background:var(--orange)"></div>1mg/night · 10 units</div>
-    <div class="phase-pill"><div class="phase-dot" style="background:var(--border)"></div>Fri & Sat off</div>
-  </div>
+    <div class="phase-pill"><div class="phase-dot" style="background:var(--orange)"></div>1mg/night · 20 units</div>
+    <div class="phase-pill"><div class="phase-dot" style="background:var(--border)"></div>Sat & Sun off</div>
 
+  </div>
   <div id="tesaWeeksContainer"></div>
   <button class="reset-btn" onclick="resetTesa()">↺ Reset Tesamorelin</button>
 </div>
 
-<!-- Modal -->
-<div class="modal-overlay" id="modalOverlay">
+<!-- WEIGHT MODAL -->
+<div class="modal-overlay" id="weightModal">
   <div class="modal">
-    <div class="modal-title" id="modalTitle">Week 1 Complete 💉</div>
-    <div class="modal-sub" id="modalSub">LOG YOUR WEIGHT</div>
+    <div class="modal-title" id="wModalTitle">Week 1 Complete 💉</div>
+    <div class="modal-sub" id="wModalSub">LOG YOUR WEIGHT</div>
     <div class="modal-input-wrap">
-      <input class="modal-input" type="number" id="modalInput" placeholder="250" step="0.1" min="50" max="500">
+      <input class="modal-input" type="number" id="weightInput" placeholder="250" step="0.1" min="50" max="500">
       <span class="modal-lbs">lbs</span>
     </div>
     <div class="modal-btns">
-      <button class="modal-btn secondary" onclick="closeModal()">Skip</button>
-      <button class="modal-btn primary" onclick="saveModalWeight()">Save Weight</button>
+      <button class="modal-btn secondary" onclick="closeWeightModal()">Skip</button>
+      <button class="modal-btn primary" onclick="saveWeight()">Save & Log Measurements</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEASUREMENTS MODAL -->
+<div class="modal-overlay" id="measModal">
+  <div class="modal">
+    <div class="modal-title" id="mModalTitle">Week 1 Measurements 📏</div>
+    <div class="modal-sub">TRACK YOUR RECOMP · ALL FIELDS OPTIONAL</div>
+    <div class="bf-display" id="bfDisplay">Enter measurements to calculate body fat %</div>
+    <div class="meas-grid">
+      <div class="meas-field-wrap">
+        <span class="meas-label">Waist (Navel)</span>
+        <div class="meas-input-row"><input class="meas-input" id="mWaist" type="number" step="0.1" placeholder="0"><span class="meas-unit">in</span></div>
+      </div>
+      <div class="meas-field-wrap">
+        <span class="meas-label">Neck</span>
+        <div class="meas-input-row"><input class="meas-input" id="mNeck" type="number" step="0.1" placeholder="0"><span class="meas-unit">in</span></div>
+      </div>
+      <div class="meas-field-wrap">
+        <span class="meas-label">Chest</span>
+        <div class="meas-input-row"><input class="meas-input" id="mChest" type="number" step="0.1" placeholder="0"><span class="meas-unit">in</span></div>
+      </div>
+      <div class="meas-field-wrap">
+        <span class="meas-label">Hips</span>
+        <div class="meas-input-row"><input class="meas-input" id="mHips" type="number" step="0.1" placeholder="0"><span class="meas-unit">in</span></div>
+      </div>
+      <div class="meas-field-wrap">
+        <span class="meas-label">Arms (Flexed)</span>
+        <div class="meas-input-row"><input class="meas-input" id="mArms" type="number" step="0.1" placeholder="0"><span class="meas-unit">in</span></div>
+      </div>
+      <div class="meas-field-wrap">
+        <span class="meas-label">Thighs</span>
+        <div class="meas-input-row"><input class="meas-input" id="mThighs" type="number" step="0.1" placeholder="0"><span class="meas-unit">in</span></div>
+      </div>
+    </div>
+    <textarea class="notes-input" id="mNotes" placeholder="Notes (bloat, post-injection day 3, feeling leaner, etc.)"></textarea>
+    <div class="modal-btns">
+      <button class="modal-btn secondary" onclick="closeMeasModal()">Skip</button>
+      <button class="modal-btn primary" onclick="saveMeasurements()">Save Measurements</button>
     </div>
   </div>
 </div>
 
 <script>
-  const retaProtocol = [
-    { week: 1,  dose: 0.5, units: 5,  phase: '#a78bfa', label: 'PHASE 1 — RAMP' },
-    { week: 2,  dose: 0.5, units: 5,  phase: '#a78bfa' },
-    { week: 3,  dose: 1,   units: 10, phase: '#ff6b6b' },
-    { week: 4,  dose: 1,   units: 10, phase: '#ff6b6b' },
-    { week: 5,  dose: 2,   units: 20, phase: '#ffd166' },
-    { week: 6,  dose: 2,   units: 20, phase: '#ffd166' },
-    { week: 7,  dose: 2,   units: 20, phase: '#ffd166' },
-    { week: 8,  dose: 3,   units: 30, phase: '#6c63ff' },
-    { week: 9,  dose: 3,   units: 30, phase: '#6c63ff' },
-    { week: 10, dose: 3,   units: 30, phase: '#6c63ff' },
-    { week: 11, dose: 4,   units: 40, phase: '#00e5a0', label: 'PHASE 2 — MAINTENANCE' },
-    { week: 12, dose: 4,   units: 40, phase: '#00e5a0' },
-    { week: 13, dose: 4,   units: 40, phase: '#00e5a0' },
-    { week: 14, dose: 4,   units: 40, phase: '#00e5a0' },
-    { week: 15, dose: 4,   units: 40, phase: '#00e5a0' },
-    { week: 16, dose: 4,   units: 40, phase: '#00e5a0' },
-    { week: 17, dose: 5,   units: 50, phase: '#f97316', label: 'PHASE 3 — EXTENDED (Vial 2)' },
-    { week: 18, dose: 5,   units: 50, phase: '#f97316' },
-    { week: 19, dose: 5,   units: 50, phase: '#f97316' },
-    { week: 20, dose: 5,   units: 50, phase: '#f97316' },
-    { week: 21, dose: 6,   units: 60, phase: '#ec4899' },
-    { week: 22, dose: 6,   units: 60, phase: '#ec4899' },
-    { week: 23, dose: 6,   units: 60, phase: '#ec4899' },
-    { week: 24, dose: 6,   units: 60, phase: '#ec4899' },
-  ];
+const retaProtocol = [
+  {week:1,  dose:0.5, units:5,  phase:'#a78bfa', label:'PHASE 1 — RAMP', date:'Jul 5'},
+  {week:2,  dose:0.5, units:5,  phase:'#a78bfa', date:'Jul 12'},
+  {week:3,  dose:1,   units:10, phase:'#ff6b6b', date:'Jul 19'},
+  {week:4,  dose:1,   units:10, phase:'#ff6b6b', date:'Jul 26'},
+  {week:5,  dose:2,   units:20, phase:'#ffd166', date:'Aug 2'},
+  {week:6,  dose:2,   units:20, phase:'#ffd166', date:'Aug 9'},
+  {week:7,  dose:2,   units:20, phase:'#ffd166', date:'Aug 16'},
+  {week:8,  dose:3,   units:30, phase:'#6c63ff', date:'Aug 23'},
+  {week:9,  dose:3,   units:30, phase:'#6c63ff', date:'Aug 30'},
+  {week:10, dose:3,   units:30, phase:'#6c63ff', date:'Sep 6'},
+  {week:11, dose:4,   units:40, phase:'#00e5a0', label:'PHASE 2 — MAINTENANCE', date:'Sep 13'},
+  {week:12, dose:4,   units:40, phase:'#00e5a0', date:'Sep 20'},
+  {week:13, dose:4,   units:40, phase:'#00e5a0', date:'Sep 27'},
+  {week:14, dose:4,   units:40, phase:'#00e5a0', date:'Oct 4'},
+  {week:15, dose:4,   units:40, phase:'#00e5a0', date:'Oct 11'},
+  {week:16, dose:4,   units:40, phase:'#00e5a0', date:'Oct 18'},
+  {week:17, dose:5,   units:50, phase:'#f97316', label:'PHASE 3 — EXTENDED (Vial 2)', date:'Oct 25'},
+  {week:18, dose:5,   units:50, phase:'#f97316', date:'Nov 1'},
+  {week:19, dose:5,   units:50, phase:'#f97316', date:'Nov 8'},
+  {week:20, dose:5,   units:50, phase:'#f97316', date:'Nov 15'},
+  {week:21, dose:6,   units:60, phase:'#ec4899', date:'Nov 22'},
+  {week:22, dose:6,   units:60, phase:'#ec4899', date:'Nov 29'},
+  {week:23, dose:6,   units:60, phase:'#ec4899', date:'Dec 6'},
+  {week:24, dose:6,   units:60, phase:'#ec4899', date:'Dec 13'},
+];
 
-  // Tesamorelin: 24 weeks, Mon-Thu + Sat = 5 days on, Fri + Sun = off
-  // Days: 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
-  const TESA_ON_DAYS = [1,2,3,4,6]; // Mon Tue Wed Thu Sat
-  const TESA_OFF_DAYS = [0,5]; // Sun Fri
-  const DAY_LABELS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-  const TESA_WEEKS = 24;
-  const TESA_TOTAL_INJECTIONS = TESA_WEEKS * 5; // 5 per week
+const TESA_ON_DAYS=[1,2,3,4,5]; // Mon-Fri
+const TESA_OFF_DAYS=[0,6]; // Sun=0, Sat=6
+const DAY_LABELS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const TESA_WEEKS=24;
 
-  const PROTO_KEY = 'retaProto_v6';
-  const WEIGHT_KEY = 'retaWeights_v6';
-  const TESA_KEY = 'tesaState_v1';
+const PROTO_KEY='retaProto_v6';
+const WEIGHT_KEY='retaWeights_v6';
+const MEAS_KEY='retaMeas_v1';
+const TESA_KEY='tesaState_v1';
 
-  function loadProto() { try { const r = localStorage.getItem(PROTO_KEY); return r ? JSON.parse(r) : {}; } catch { return {}; } }
-  function saveProto() { try { localStorage.setItem(PROTO_KEY, JSON.stringify(protoState)); } catch {} }
-  function loadWeights() { try { const r = localStorage.getItem(WEIGHT_KEY); return r ? JSON.parse(r) : {}; } catch { return {}; } }
-  function saveWeights() { try { localStorage.setItem(WEIGHT_KEY, JSON.stringify(weights)); } catch {} }
-  function loadTesa() { try { const r = localStorage.getItem(TESA_KEY); return r ? JSON.parse(r) : {}; } catch { return {}; } }
-  function saveTesa() { try { localStorage.setItem(TESA_KEY, JSON.stringify(tesaState)); } catch {} }
+function load(k){ try{const r=localStorage.getItem(k);return r?JSON.parse(r):{}}catch{return{}} }
+function loadArr(k){ try{const r=localStorage.getItem(k);return r?JSON.parse(r):[]}catch{return[]} }
+function save(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch{} }
 
-  let protoState = loadProto();
-  let weights = loadWeights();
-  let tesaState = loadTesa();
-  let pendingWeekKey = null;
+let protoState=load(PROTO_KEY);
+let weights=load(WEIGHT_KEY);
+let meas=load(MEAS_KEY);
+let tesaState=load(TESA_KEY);
+let pendingWeek=null;
 
-  function switchTab(name) {
-    document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['reta','tesa'][i] === name));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + name).classList.add('active');
-    if (name === 'tesa') renderTesa();
+// Height for Navy BF% (Josh — update if needed)
+const HEIGHT_IN = 70; // 5'10"
+
+function calcNavyBF(waist, neck) {
+  if (!waist || !neck || waist <= neck) return null;
+  const bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(HEIGHT_IN) + 36.76;
+  return Math.max(0, Math.min(60, +bf.toFixed(1)));
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['reta','tesa'][i]===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='tesa') renderTesa();
+}
+
+// ---- WEIGHT MODAL ----
+function openWeightModal(week, dose, units) {
+  pendingWeek = week;
+  document.getElementById('wModalTitle').textContent = `Week ${week} Complete 💉`;
+  document.getElementById('wModalSub').textContent = `LOG YOUR WEIGHT · ${dose}MG · ${units} UNITS`;
+  document.getElementById('weightInput').value = weights[`w${week}`] || '';
+  document.getElementById('weightModal').classList.add('open');
+  setTimeout(()=>document.getElementById('weightInput').focus(),100);
+}
+
+function closeWeightModal() {
+  document.getElementById('weightModal').classList.remove('open');
+  pendingWeek=null;
+  renderReta();
+}
+
+function saveWeight() {
+  const val = parseFloat(document.getElementById('weightInput').value);
+  const weekToOpen = pendingWeek;
+  if (weekToOpen && val && val>=50 && val<=500) {
+    weights[`w${weekToOpen}`]=val;
+    save(WEIGHT_KEY,weights);
   }
+  document.getElementById('weightModal').classList.remove('open');
+  pendingWeek = null;
+  // open measurements modal after short delay so first modal fully closes
+  setTimeout(()=>{ openMeasModal(weekToOpen); }, 300);
+}
 
-  function openModal(week, dose, units) {
-    pendingWeekKey = `w${week}`;
-    document.getElementById('modalTitle').textContent = `Week ${week} Complete 💉`;
-    document.getElementById('modalSub').textContent = `LOG YOUR WEIGHT · ${dose}MG · ${units} UNITS`;
-    document.getElementById('modalInput').value = weights[pendingWeekKey] || '';
-    document.getElementById('modalOverlay').classList.add('open');
-    setTimeout(() => document.getElementById('modalInput').focus(), 100);
+// ---- MEASUREMENTS MODAL ----
+function openMeasModal(week) {
+  pendingWeek = week;
+  document.getElementById('mModalTitle').textContent = `Week ${week} Measurements 📏`;
+  const existing = meas[`w${week}`] || {};
+  document.getElementById('mWaist').value = existing.waist || '';
+  document.getElementById('mNeck').value = existing.neck || '';
+  document.getElementById('mChest').value = existing.chest || '';
+  document.getElementById('mHips').value = existing.hips || '';
+  document.getElementById('mArms').value = existing.arms || '';
+  document.getElementById('mThighs').value = existing.thighs || '';
+  document.getElementById('mNotes').value = existing.notes || '';
+  updateBFDisplay();
+  document.getElementById('measModal').classList.add('open');
+
+  // live BF calc
+  ['mWaist','mNeck'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', updateBFDisplay);
+  });
+}
+
+function updateBFDisplay() {
+  const waist = parseFloat(document.getElementById('mWaist').value);
+  const neck = parseFloat(document.getElementById('mNeck').value);
+  const bf = calcNavyBF(waist, neck);
+  const el = document.getElementById('bfDisplay');
+  if (bf !== null) {
+    el.textContent = `Est. body fat: ${bf}% (Navy method)`;
+  } else {
+    el.textContent = 'Enter waist + neck to calculate body fat %';
   }
+}
 
-  function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('open');
-    pendingWeekKey = null;
+function closeMeasModal() {
+  document.getElementById('measModal').classList.remove('open');
+  pendingWeek=null;
+  renderReta();
+}
+
+function saveMeasurements() {
+  if (!pendingWeek) return;
+  const waist = parseFloat(document.getElementById('mWaist').value)||null;
+  const neck = parseFloat(document.getElementById('mNeck').value)||null;
+  const chest = parseFloat(document.getElementById('mChest').value)||null;
+  const hips = parseFloat(document.getElementById('mHips').value)||null;
+  const arms = parseFloat(document.getElementById('mArms').value)||null;
+  const thighs = parseFloat(document.getElementById('mThighs').value)||null;
+  const notes = document.getElementById('mNotes').value.trim()||null;
+  const bf = calcNavyBF(waist, neck);
+  meas[`w${pendingWeek}`] = {waist,neck,chest,hips,arms,thighs,notes,bf};
+  save(MEAS_KEY,meas);
+  closeMeasModal();
+}
+
+// Close on overlay tap
+document.getElementById('weightModal').addEventListener('click',function(e){if(e.target===this)closeWeightModal();});
+document.getElementById('measModal').addEventListener('click',function(e){if(e.target===this)closeMeasModal();});
+document.getElementById('weightInput').addEventListener('keydown',function(e){if(e.key==='Enter')saveWeight();});
+
+function toggleWeek(week) {
+  const key=`w${week}`;
+  if(protoState[key]){
+    delete protoState[key]; delete weights[key]; delete meas[key];
+    save(PROTO_KEY,protoState); save(WEIGHT_KEY,weights); save(MEAS_KEY,meas);
     renderReta();
+  } else {
+    const now=new Date();
+    protoState[key]=now.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    save(PROTO_KEY,protoState);
+    const p=retaProtocol[week-1];
+    openWeightModal(week,p.dose,p.units);
   }
+}
 
-  function saveModalWeight() {
-    const val = parseFloat(document.getElementById('modalInput').value);
-    if (pendingWeekKey && val && val >= 50 && val <= 500) { weights[pendingWeekKey] = val; saveWeights(); }
-    closeModal();
-  }
+function renderReta() {
+  const container=document.getElementById('weeksContainer');
+  container.innerHTML='';
+  let doneCount=0,mgUsed=0,currentDose='—';
+  const weightEntries=[];
+  let currentGrid=null;
 
-  document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
-  document.getElementById('modalInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') saveModalWeight(); });
+  retaProtocol.forEach(({week,dose,units,phase,label,date})=>{
+    const key=`w${week}`;
+    const done=!!protoState[key];
+    const w=weights[key];
+    const m=meas[key];
+    if(done){doneCount++;mgUsed=+(mgUsed+dose).toFixed(1);currentDose=dose+'mg';}
+    if(done&&w) weightEntries.push({week,weight:w});
 
-  function toggleWeek(week) {
-    const key = `w${week}`;
-    if (protoState[key]) { delete protoState[key]; delete weights[key]; saveProto(); saveWeights(); renderReta(); }
-    else {
-      const now = new Date();
-      protoState[key] = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      saveProto();
-      const p = retaProtocol[week - 1];
-      openModal(week, p.dose, p.units);
+    if(label){
+      const header=document.createElement('div');
+      header.className='phase-header';
+      header.textContent=label;
+      container.appendChild(header);
+      currentGrid=document.createElement('div');
+      currentGrid.className='weeks-grid';
+      container.appendChild(currentGrid);
     }
-  }
 
-  function toggleTesa(week, day) {
-    if (TESA_OFF_DAYS.includes(day)) return;
-    const key = `w${week}d${day}`;
-    if (tesaState[key]) delete tesaState[key];
-    else tesaState[key] = true;
-    saveTesa();
-    renderTesa();
-  }
-
-  function renderReta() {
-    const container = document.getElementById('weeksContainer');
-    container.innerHTML = '';
-    let doneCount = 0, mgUsed = 0, currentDose = '—';
-    const weightEntries = [];
-    let currentGrid = null;
-
-    retaProtocol.forEach(({ week, dose, units, phase, label }) => {
-      const key = `w${week}`;
-      const done = !!protoState[key];
-      const w = weights[key];
-      if (done) { doneCount++; mgUsed = +(mgUsed + dose).toFixed(1); currentDose = dose + 'mg'; }
-      if (done && w) weightEntries.push({ week, weight: w });
-
-      if (label) {
-        const header = document.createElement('div');
-        header.className = 'phase-header';
-        header.textContent = label;
-        container.appendChild(header);
-        currentGrid = document.createElement('div');
-        currentGrid.className = 'weeks-grid';
-        container.appendChild(currentGrid);
-      }
-
-      const card = document.createElement('div');
-      card.className = 'week-card' + (done ? ' done' : '');
-      card.innerHTML = `
-        <div class="phase-stripe" style="background:${phase}"></div>
-        <div class="week-top">
-          <span class="week-num">WEEK ${String(week).padStart(2,'0')}</span>
-          <div class="check-circle" onclick="toggleWeek(${week})">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-        <div class="dose-tag">${dose}mg</div>
-        <div class="dose-unit">retatrutide</div>
-        <div class="syringe-tip">draw to ${units} units</div>
-        ${done ? `
-          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
-            ${w ? `<span style="color:var(--green);font-size:12px;font-weight:600">${w} lbs</span>` : `<span style="color:var(--muted);font-size:10px">no weight</span>`}
+    // Measurement summary
+    let measHtml='';
+    if(done){
+      const measSummaryParts=[];
+      if(m?.waist) measSummaryParts.push(`waist ${m.waist}"`);
+      if(m?.chest) measSummaryParts.push(`chest ${m.chest}"`);
+      if(m?.hips) measSummaryParts.push(`hips ${m.hips}"`);
+      if(m?.arms) measSummaryParts.push(`arms ${m.arms}"`);
+      if(m?.thighs) measSummaryParts.push(`thighs ${m.thighs}"`);
+      if(m?.neck) measSummaryParts.push(`neck ${m.neck}"`);
+      const measStr = measSummaryParts.length ? measSummaryParts.join(' · ') : '';
+      const bfStr = m?.bf ? `<div class="bf-badge">BF% ${m.bf}%</div>` : '';
+      measHtml=`
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+            ${w?`<span style="color:var(--green);font-size:12px;font-weight:600">${w} lbs</span>`:`<span style="color:var(--muted);font-size:10px">no weight</span>`}
             <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted)">${protoState[key]||''}</span>
           </div>
-          ${!w ? `<div style="margin-top:6px"><button onclick="openModal(${week},${dose},${units})" style="background:rgba(108,99,255,0.15);border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-family:'Space Mono',monospace;font-size:9px;padding:4px 8px;cursor:pointer">+ ADD WEIGHT</button></div>` : ''}
-        ` : ''}
+          ${bfStr}
+          ${measStr?`<div class="meas-summary">${measStr}</div>`:''}
+          <button class="meas-btn" onclick="openMeasModal(${week})">${m?'✎ EDIT MEASUREMENTS':'+ MEASUREMENTS'}</button>
+        </div>
       `;
-      currentGrid.appendChild(card);
-    });
-
-    if (doneCount < 24 && currentDose === '—') currentDose = retaProtocol[doneCount]?.dose + 'mg next';
-    const pct = Math.round((doneCount / 24) * 100);
-    document.getElementById('statWeeks').textContent = `${doneCount}/24`;
-    document.getElementById('statMg').textContent = `${mgUsed}mg`;
-    document.getElementById('statDose').textContent = currentDose;
-    document.getElementById('progressPct').textContent = `${pct}%`;
-    document.getElementById('progressFill').style.width = pct + '%';
-
-    const lostEl = document.getElementById('statLost');
-    if (weightEntries.length >= 2) {
-      const diff = +(weightEntries[weightEntries.length-1].weight - weightEntries[0].weight).toFixed(1);
-      lostEl.textContent = (diff<=0?'':'+')+diff+' lbs';
-      lostEl.style.color = diff<0?'var(--green)':diff>0?'#ff6b6b':'var(--muted)';
-    } else if (weightEntries.length===1) {
-      lostEl.textContent = weightEntries[0].weight+' lbs'; lostEl.style.color='var(--muted)';
-    } else { lostEl.textContent='—'; lostEl.style.color='var(--green)'; }
-
-    const chartEl = document.getElementById('chartContainer');
-    if (weightEntries.length >= 2) { chartEl.style.display='block'; drawChart(weightEntries); }
-    else chartEl.style.display='none';
-  }
-
-  function renderTesa() {
-    const container = document.getElementById('tesaWeeksContainer');
-    container.innerHTML = '';
-    let doneCount = 0;
-
-    for (let week = 1; week <= TESA_WEEKS; week++) {
-      const block = document.createElement('div');
-      block.className = 'tesa-week-block';
-      const title = document.createElement('div');
-      title.className = 'tesa-week-title';
-      title.textContent = `Week ${week}`;
-      block.appendChild(title);
-      const grid = document.createElement('div');
-      grid.className = 'tesa-days';
-
-      for (let day = 0; day < 7; day++) {
-        const isOff = TESA_OFF_DAYS.includes(day);
-        const key = `w${week}d${day}`;
-        const done = !isOff && !!tesaState[key];
-        if (done) doneCount++;
-
-        const dayEl = document.createElement('div');
-        dayEl.className = 'tesa-day';
-        dayEl.innerHTML = `
-          <span class="tesa-day-label">${DAY_LABELS[day]}</span>
-          <div class="tesa-dot ${isOff ? 'off' : done ? 'done' : 'active'}" onclick="toggleTesa(${week},${day})">
-            ${isOff ? '<span style="font-size:7px;color:var(--muted)">off</span>' : `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" style="opacity:${done?1:0}"><path d="M2 6l3 3 5-5" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-          </div>
-        `;
-        grid.appendChild(dayEl);
-      }
-
-      block.appendChild(grid);
-      container.appendChild(block);
     }
 
-    const total = TESA_WEEKS * 5;
-    const pct = Math.round((doneCount / total) * 100);
-    const mgUsed = doneCount * 1;
-    const vialsUsed = (mgUsed / 5).toFixed(1);
-    document.getElementById('tesaDone').textContent = doneCount;
-    document.getElementById('tesaMg').textContent = mgUsed + 'mg';
-    document.getElementById('tesaVials').textContent = vialsUsed;
-    document.getElementById('tesaPct').textContent = pct + '%';
-    document.getElementById('tesaFill').style.width = pct + '%';
+    const card=document.createElement('div');
+    card.className='week-card'+(done?' done':'');
+    card.innerHTML=`
+      <div class="phase-stripe" style="background:${phase}"></div>
+      <div class="week-top">
+        <span class="week-num">WEEK ${String(week).padStart(2,'0')}</span>
+        <div class="check-circle" onclick="toggleWeek(${week})">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#0a0a0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dose-tag">${dose}mg</div>
+      <div class="dose-unit">retatrutide</div>
+      <div class="syringe-tip">draw to ${units} units</div>
+      <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-top:2px">${date}</div>
+      ${measHtml}
+    `;
+    currentGrid.appendChild(card);
+  });
+
+  if(doneCount<24&&currentDose==='—') currentDose=retaProtocol[doneCount]?.dose+'mg next';
+  const pct=Math.round((doneCount/24)*100);
+  document.getElementById('statWeeks').textContent=`${doneCount}/24`;
+  document.getElementById('statMg').textContent=`${mgUsed}mg`;
+  document.getElementById('statDose').textContent=currentDose;
+  document.getElementById('progressPct').textContent=`${pct}%`;
+  document.getElementById('progressFill').style.width=pct+'%';
+
+  const lostEl=document.getElementById('statLost');
+  if(weightEntries.length>=2){
+    const diff=+(weightEntries[weightEntries.length-1].weight-weightEntries[0].weight).toFixed(1);
+    lostEl.textContent=(diff<=0?'':'+')+diff+' lbs';
+    lostEl.style.color=diff<0?'var(--green)':diff>0?'#ff6b6b':'var(--muted)';
+  } else if(weightEntries.length===1){
+    lostEl.textContent=weightEntries[0].weight+' lbs';lostEl.style.color='var(--muted)';
+  } else {lostEl.textContent='—';lostEl.style.color='var(--green)';}
+
+  const chartEl=document.getElementById('chartContainer');
+  if(weightEntries.length>=2){chartEl.style.display='block';drawChart(weightEntries);}
+  else chartEl.style.display='none';
+}
+
+function renderTesa() {
+  const container=document.getElementById('tesaWeeksContainer');
+  container.innerHTML='';
+  let doneCount=0;
+  for(let week=1;week<=TESA_WEEKS;week++){
+    const block=document.createElement('div');
+    block.className='tesa-week-block';
+    const title=document.createElement('div');
+    title.className='tesa-week-title';
+    title.textContent=`Week ${week}`;
+    block.appendChild(title);
+    const grid=document.createElement('div');
+    grid.className='tesa-days';
+    for(let day=0;day<7;day++){
+      const isOff=TESA_OFF_DAYS.includes(day);
+      const key=`w${week}d${day}`;
+      const done=!isOff&&!!tesaState[key];
+      if(done) doneCount++;
+      const dayEl=document.createElement('div');
+      dayEl.className='tesa-day';
+      dayEl.innerHTML=`
+        <span class="tesa-day-label">${DAY_LABELS[day]}</span>
+        <div class="tesa-dot ${isOff?'off':done?'done':'active'}" onclick="toggleTesa(${week},${day})">
+          ${isOff?'<span style="font-size:7px;color:var(--muted)">off</span>':`<svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+        </div>`;
+      grid.appendChild(dayEl);
+    }
+    block.appendChild(grid);
+    container.appendChild(block);
   }
+  const total=TESA_WEEKS*5;
+  const pct=Math.round((doneCount/total)*100);
+  document.getElementById('tesaDone').textContent=doneCount;
+  document.getElementById('tesaMg').textContent=doneCount+'mg';
+  document.getElementById('tesaVials').textContent=(doneCount/5).toFixed(1);
+  document.getElementById('tesaPct').textContent=pct+'%';
+  document.getElementById('tesaFill').style.width=pct+'%';
+}
 
-  function drawChart(entries) {
-    const canvas = document.getElementById('weightChart');
-    const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const w = canvas.parentElement.clientWidth - 28, h = 140;
-    canvas.width = w*dpr; canvas.height = h*dpr;
-    canvas.style.width = w+'px'; canvas.style.height = h+'px';
-    ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
-    const vals = entries.map(e=>e.weight);
-    const minVal = Math.min(...vals)-2, maxVal = Math.max(...vals)+2, range = maxVal-minVal||1;
-    const padL=40,padR=10,padT=10,padB=24,cw=w-padL-padR,ch=h-padT-padB;
-    const toX = i => padL+(i/Math.max(entries.length-1,1))*cw;
-    const toY = v => padT+ch-((v-minVal)/range)*ch;
-    ctx.strokeStyle='#2a2a3a'; ctx.lineWidth=1;
-    for(let i=0;i<=3;i++){const y=padT+(i/3)*ch;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();ctx.fillStyle='#6b6b80';ctx.font='9px monospace';ctx.textAlign='right';ctx.fillText((maxVal-(i/3)*range).toFixed(0),padL-4,y+3);}
-    const grad=ctx.createLinearGradient(0,padT,0,padT+ch);grad.addColorStop(0,'rgba(108,99,255,0.25)');grad.addColorStop(1,'rgba(108,99,255,0)');
-    ctx.beginPath();ctx.moveTo(toX(0),toY(vals[0]));for(let i=1;i<vals.length;i++)ctx.lineTo(toX(i),toY(vals[i]));ctx.lineTo(toX(vals.length-1),padT+ch);ctx.lineTo(toX(0),padT+ch);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
-    ctx.beginPath();ctx.moveTo(toX(0),toY(vals[0]));for(let i=1;i<vals.length;i++)ctx.lineTo(toX(i),toY(vals[i]));ctx.strokeStyle='#6c63ff';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
-    vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(toX(i),toY(v),4,0,Math.PI*2);ctx.fillStyle='#00e5a0';ctx.fill();ctx.strokeStyle='#0a0a0f';ctx.lineWidth=1.5;ctx.stroke();});
-    ctx.fillStyle='#6b6b80';ctx.font='9px monospace';ctx.textAlign='center';
-    entries.forEach((e,i)=>ctx.fillText('W'+e.week,toX(i),h-6));
-  }
+function toggleTesa(week,day){
+  if(TESA_OFF_DAYS.includes(day)) return;
+  const key=`w${week}d${day}`;
+  if(tesaState[key]) delete tesaState[key]; else tesaState[key]=true;
+  save(TESA_KEY,tesaState);
+  renderTesa();
+}
 
-  function resetReta() { if(confirm('Reset retatrutide data?')){protoState={};weights={};saveProto();saveWeights();renderReta();} }
-  function resetTesa() { if(confirm('Reset tesamorelin data?')){tesaState={};saveTesa();renderTesa();} }
+function drawChart(entries){
+  const canvas=document.getElementById('weightChart');
+  const ctx=canvas.getContext('2d');
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.parentElement.clientWidth-28,h=140;
+  canvas.width=w*dpr;canvas.height=h*dpr;
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  const vals=entries.map(e=>e.weight);
+  const minVal=Math.min(...vals)-2,maxVal=Math.max(...vals)+2,range=maxVal-minVal||1;
+  const padL=40,padR=10,padT=10,padB=24,cw=w-padL-padR,ch=h-padT-padB;
+  const toX=i=>padL+(i/Math.max(entries.length-1,1))*cw;
+  const toY=v=>padT+ch-((v-minVal)/range)*ch;
+  ctx.strokeStyle='#2a2a3a';ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){const y=padT+(i/3)*ch;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+cw,y);ctx.stroke();ctx.fillStyle='#6b6b80';ctx.font='9px monospace';ctx.textAlign='right';ctx.fillText((maxVal-(i/3)*range).toFixed(0),padL-4,y+3);}
+  const grad=ctx.createLinearGradient(0,padT,0,padT+ch);grad.addColorStop(0,'rgba(108,99,255,0.25)');grad.addColorStop(1,'rgba(108,99,255,0)');
+  ctx.beginPath();ctx.moveTo(toX(0),toY(vals[0]));for(let i=1;i<vals.length;i++)ctx.lineTo(toX(i),toY(vals[i]));ctx.lineTo(toX(vals.length-1),padT+ch);ctx.lineTo(toX(0),padT+ch);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();ctx.moveTo(toX(0),toY(vals[0]));for(let i=1;i<vals.length;i++)ctx.lineTo(toX(i),toY(vals[i]));ctx.strokeStyle='#6c63ff';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+  vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(toX(i),toY(v),4,0,Math.PI*2);ctx.fillStyle='#00e5a0';ctx.fill();ctx.strokeStyle='#0a0a0f';ctx.lineWidth=1.5;ctx.stroke();});
+  ctx.fillStyle='#6b6b80';ctx.font='9px monospace';ctx.textAlign='center';
+  entries.forEach((e,i)=>ctx.fillText('W'+e.week,toX(i),h-6));
+}
 
-  renderReta();
+function resetReta(){if(confirm('Reset retatrutide data?')){protoState={};weights={};meas={};save(PROTO_KEY,protoState);save(WEIGHT_KEY,weights);save(MEAS_KEY,meas);renderReta();}}
+function resetTesa(){if(confirm('Reset tesamorelin data?')){tesaState={};save(TESA_KEY,tesaState);renderTesa();}}
+
+renderReta();
 </script>
 </body>
 </html>
