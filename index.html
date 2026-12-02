@@ -134,7 +134,7 @@
 <!-- RETA PANEL -->
 <div class="panel active" id="panel-reta">
   <div class="stats-row">
-    <div class="stat-card"><div class="stat-val" id="statWeeks">0/24</div><div class="stat-label">Weeks</div></div>
+    <div class="stat-card"><div class="stat-val" id="statWeeks">0/31</div><div class="stat-label">Weeks</div></div>
     <div class="stat-card"><div class="stat-val" id="statMg">0mg</div><div class="stat-label">mg Used</div></div>
     <div class="stat-card"><div class="stat-val" id="statDose">—</div><div class="stat-label">Cur. Dose</div></div>
     <div class="stat-card"><div class="stat-val green" id="statLost">—</div><div class="stat-label">Lost</div></div>
@@ -153,6 +153,8 @@
     <div class="phase-pill"><div class="phase-dot" style="background:#00e5a0"></div>4mg</div>
     <div class="phase-pill"><div class="phase-dot" style="background:#f97316"></div>5mg</div>
     <div class="phase-pill"><div class="phase-dot" style="background:#ec4899"></div>6mg</div>
+    <div class="phase-pill"><div class="phase-dot" style="background:#a855f7"></div>7mg</div>
+    <div class="phase-pill"><div class="phase-dot" style="background:#22d3ee"></div>8mg</div>
   </div>
 
   <div class="chart-container" id="chartContainer">
@@ -266,6 +268,13 @@ const retaProtocol = [
   {week:22, dose:6,   units:60, phase:'#ec4899', date:'Nov 29'},
   {week:23, dose:6,   units:60, phase:'#ec4899', date:'Dec 6'},
   {week:24, dose:6,   units:60, phase:'#ec4899', date:'Dec 13'},
+  {week:25, dose:7,   units:70, phase:'#a855f7', label:'PHASE 4 — PUSH TO 8MG (Vial 3)', date:'Dec 20'},
+  {week:26, dose:7,   units:70, phase:'#a855f7', date:'Dec 27'},
+  {week:27, dose:7,   units:70, phase:'#a855f7', date:'Jan 3'},
+  {week:28, dose:8,   units:80, phase:'#22d3ee', date:'Jan 10'},
+  {week:29, dose:8,   units:80, phase:'#22d3ee', date:'Jan 17'},
+  {week:30, dose:8,   units:80, phase:'#22d3ee', date:'Jan 24'},
+  {week:31, dose:8,   units:80, phase:'#22d3ee', date:'Jan 31'},
 ];
 
 const TESA_ON_DAYS=[1,2,3,4,5]; // Mon-Fri
@@ -476,9 +485,9 @@ function renderReta() {
     currentGrid.appendChild(card);
   });
 
-  if(doneCount<24&&currentDose==='—') currentDose=retaProtocol[doneCount]?.dose+'mg next';
-  const pct=Math.round((doneCount/24)*100);
-  document.getElementById('statWeeks').textContent=`${doneCount}/24`;
+  if(doneCount<retaProtocol.length&&currentDose==='—') currentDose=retaProtocol[doneCount]?.dose+'mg next';
+  const pct=Math.round((doneCount/retaProtocol.length)*100);
+  document.getElementById('statWeeks').textContent=`${doneCount}/${retaProtocol.length}`;
   document.getElementById('statMg').textContent=`${mgUsed}mg`;
   document.getElementById('statDose').textContent=currentDose;
   document.getElementById('progressPct').textContent=`${pct}%`;
